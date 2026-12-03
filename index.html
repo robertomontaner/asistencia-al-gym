@@ -891,7 +891,7 @@ const isDes=m=>{const ms=S.movs.filter(x=>x.mes===m&&(x.tipo==='desierto'||x.tip
 const DES_BAN='<div class="des-ban">&#x1F3D6;&#xFE0F; MES DESIERTO · Descanso colectivo del Tribunal. No hay Perra del Mes.</div>';
 // Bono Aprobado General: ese mes la persona queda a 0 PP
 const perd=(p,m)=>S.movs.some(x=>x.tipo==='bono_aprobado'&&x.persona===p&&x.mes===m);
-const isAlex=p=>/alex/i.test(p||'');
+const isAlex=p=>/alex|alejandro/i.test(p||'');
 // ---- Semana (lunes a domingo) y día de descanso ----
 const wkOf=f=>monKey(f);
 const weekMovs=(p,f)=>{const k=wkOf(f);return S.movs.filter(x=>x.persona===p&&x.fecha&&wkOf(x.fecha)===k);};
@@ -1337,7 +1337,7 @@ async function instApp(){if(instEvt){instEvt.prompt();await instEvt.userChoice.c
   document.getElementById('inst-modal').style.display='flex';}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 // ---- Auto-actualización: si hay versión nueva publicada, recarga saltándose la caché ----
-const APP_V='20261203135436';
+const APP_V='20261203141039';
 async function checkV(){if(location.protocol!=='https:')return;try{const r=await fetch('version.json?_='+Date.now(),{cache:'no-store'});const j=await r.json();
   if(j.v&&j.v!==APP_V){const k='th_upd_'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');toast('🔄 Nueva versión, actualizando…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v),800);}}catch(e){}}
 checkV();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkV();});
