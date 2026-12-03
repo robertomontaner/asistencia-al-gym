@@ -1247,7 +1247,7 @@ const ACH=[
  ['g3','&#x1F94A;','Gladiador','3 piques ganados',s=>s.piq>=3],['g10','&#x1F3C6;','Campeón de la arena','10 piques ganados',s=>s.piq>=10],
  ['b1','&#x1F1EA;&#x1F1F8;','Patriota','Usar el Bono Salvar España',s=>s.espana>=1],['b2','&#x1F498;','Casanova','3 Bonos Cita con Mujer',s=>s.cita>=3],['b3','&#x1F393;','Empollón','Bono Aprobado General',s=>s.aprob>=1],
  ['h1','&#x1F3C5;','Condecorado','Recibir un premio honorífico',s=>s.hon>=1],
- ['x1','&#x1F9F1;','Excusólogo','Ganar la Excusa del Mes',s=>s.exm>=1],['x2','&#x1F602;','Cómico del grupo','25 reacciones a sus excusas',s=>s.exr>=25]];
+ ['x1','&#x1F9F1;','Excusólogo','Tener una excusa en el podio de todos los tiempos',s=>s.exm>=1],['x2','&#x1F602;','Cómico del grupo','25 reacciones a sus excusas',s=>s.exr>=25]];
 const medals=st=>ACH.filter(a=>a[4](st)).map(a=>a[0]);
 let achBefore=null;
 function achSnap(p){achBefore=new Set(medals(stats(p)));}
@@ -1337,7 +1337,7 @@ async function instApp(){if(instEvt){instEvt.prompt();await instEvt.userChoice.c
   document.getElementById('inst-modal').style.display='flex';}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 // ---- Auto-actualización: si hay versión nueva publicada, recarga saltándose la caché ----
-const APP_V='20261203141039';
+const APP_V='20261203141238';
 async function checkV(){if(location.protocol!=='https:')return;try{const r=await fetch('version.json?_='+Date.now(),{cache:'no-store'});const j=await r.json();
   if(j.v&&j.v!==APP_V){const k='th_upd_'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');toast('🔄 Nueva versión, actualizando…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v),800);}}catch(e){}}
 checkV();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkV();});
@@ -1530,21 +1530,23 @@ function excuses(){const R={};S.movs.filter(x=>x.tipo==='reaccion').forEach(x=>{
   const L=[...S.movs.filter(x=>PLUS.has(x.tipo)&&(x.notas||'').trim().length>2).map(x=>({id:x.id,txt:x.notas.trim(),who:x.persona,fecha:x.fecha,src:TL[x.tipo]?TL[x.tipo].replace(/\s*\(.*\)/,''):'Falta'})),
     ...S.movs.filter(x=>x.tipo==='excusa'&&(x.notas||'').trim()).map(x=>({id:x.id,txt:x.notas.trim(),who:x.persona,fecha:x.fecha,src:'Muro'}))];
   L.forEach(x=>{x.r=R[x.id]||{};x.tot=Object.values(x.r).reduce((a,b)=>a+b,0);const age=Math.max(0,(new Date(tod())-new Date(x.fecha))/864e5);x.score=(x.tot+.5)/Math.pow(age+2,.6);});return L;}
-function exWinners(){const L=excuses(),W={};allMonths().filter(m=>m<curM()).forEach(m=>{const c=L.filter(x=>x.fecha.slice(0,7)===m&&x.tot>0).sort((a,b)=>b.tot-a.tot||a.fecha.localeCompare(b.fecha))[0];if(c)W[m]=c;});return W;}
-const exMonthWins=p=>Object.values(exWinners()).filter(x=>x.who===p).length;
+// Podio general: las excusas con más reacciones de siempre
+function exPodium(){return excuses().filter(x=>x.tot>0).sort((a,b)=>b.tot-a.tot||a.fecha.localeCompare(b.fecha)).slice(0,3);}
+const exMonthWins=p=>exPodium().filter(x=>x.who===p).length;
 const exReacts=p=>excuses().filter(x=>x.who===p).reduce((a,x)=>a+x.tot,0);
-function exCard(x,win){const my=myReac();return'<div class="exc'+(x.tot===0?' new':'')+'">'+(win?'<span class="badge">&#x1F3C6; EXCUSA DE '+fmtM(win).toUpperCase()+'</span>':'')+'<q>'+esc(x.txt)+'</q><small>'+esc(x.who)+' · '+fDay(x.fecha)+' · '+x.src+(x.tot?' · '+x.tot+' reacciones':' · ¡sé el primero en reaccionar!')+'</small><div class="rx">'
+const PODM=['&#x1F947; MEJOR EXCUSA DE TODOS LOS TIEMPOS','&#x1F948; 2ª MEJOR DE SIEMPRE','&#x1F949; 3ª MEJOR DE SIEMPRE'];
+function exCard(x,win){const my=myReac();return'<div class="exc'+(x.tot===0?' new':'')+'">'+(win!==undefined?'<span class="badge">'+PODM[win]+'</span>':'')+'<q>'+esc(x.txt)+'</q><small>'+esc(x.who)+' · '+fDay(x.fecha)+' · '+x.src+(x.tot?' · '+x.tot+' reacciones':' · ¡sé el primero en reaccionar!')+'</small><div class="rx">'
   +XEMO.map((e,i)=>'<button class="'+(my[x.id+'|'+i]?'me':'')+'" onclick="react(\''+x.id+'\','+i+')">'+e+(x.r[i]?'<b>'+x.r[i]+'</b>':'')+'</button>').join('')+'</div></div>';}
 function openMuro(){muroDraw();}
 function muroTab(t){MURO.tab=t;muroDraw();}
-function muroDraw(){const L=excuses(),W=exWinners(),wid={};Object.entries(W).forEach(([m,x])=>wid[x.id]=m);let list,info='';
+function muroDraw(){const L=excuses(),P=exPodium(),wid={};P.forEach((x,i)=>wid[x.id]=i);let list,info='';
   if(MURO.tab==='top')list=L.slice().sort((a,b)=>b.score-a.score),info='Las que más risas sacan (las nuevas tienen ventaja unos días).';
   else if(MURO.tab==='nuevas')list=L.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha)),info='Las últimas en llegar.';
   else if(MURO.tab==='desc'){const seed=tod();list=L.filter(x=>x.tot<3).sort((a,b)=>hstr(seed+a.id)-hstr(seed+b.id)),info='Excusas con pocas reacciones, en orden aleatorio cada día. Dales una oportunidad.';}
-  else{list=Object.entries(W).sort((a,b)=>b[0].localeCompare(a[0])).map(([m,x])=>x);info='La excusa con más reacciones de cada mes. Su autor se lleva el logro «Excusólogo».';}
+  else{list=L.filter(x=>x.tot>0).sort((a,b)=>b.tot-a.tot||a.fecha.localeCompare(b.fecha));info='Las excusas con más reacciones de siempre. Estar en el podio da el logro «Excusólogo».';}
   const tab=(k,l)=>'<button class="mtab'+(MURO.tab===k?' on':'')+'" onclick="muroTab(\''+k+'\')">'+l+'</button>';
   const h='<div class="mform"><textarea id="ex-new" maxlength="160" placeholder="Escribe una excusa mítica (sin PIN, que fluya)"></textarea><div class="rp-row" style="margin-top:8px"><select id="ex-who"><option value="Anónimo">Anónimo</option>'+S.members.map(m=>'<option>'+esc(m)+'</option>').join('')+'</select><button class="btn bp" onclick="addExcuse()">&#x1F4CC; Clavar en el muro</button></div></div>'
-    +'<div class="mtabs">'+tab('top','&#x1F525; Top')+tab('nuevas','&#x1F195; Nuevas')+tab('desc','&#x1F3B2; Descubrir')+tab('mes','&#x1F3C6; Excusa del mes')+'</div><div class="pf-xpt">'+info+'</div>'
+    +'<div class="mtabs">'+tab('top','&#x1F525; Top')+tab('nuevas','&#x1F195; Nuevas')+tab('desc','&#x1F3B2; Descubrir')+tab('mes','&#x1F3C6; Las mejores de siempre')+'</div><div class="pf-xpt">'+info+'</div>'
     +(list.length?list.slice(0,60).map(x=>exCard(x,wid[x.id])).join(''):'<div class="dt-empty">El muro está vacío. Alguien tendrá que faltar.</div>');
   const st=document.getElementById('mdl').scrollTop;openMdl('&#x1F9F1; Muro de las excusas',h);document.getElementById('mdl').scrollTop=st;}
 function addExcuse(){const t=document.getElementById('ex-new'),txt=(t.value||'').trim();if(txt.length<4)return toast('Escribe una excusa un poco más currada',false);
