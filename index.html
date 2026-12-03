@@ -855,6 +855,7 @@ tbody tr:last-child td{border-bottom:none}tbody tr:hover td{background:var(--s2)
       </div></div>
       <div class="dbtns" style="margin-top:14px">
         <button class="btn bp" onclick="dlHon()">&#x2B07;&#xFE0F; Descargar PNG</button>
+        <button class="btn bg" onclick="shareHon()">&#x1F4E4; WhatsApp</button>
       </div>
     </div>
     <div id="hon-err" class="aj-err"></div>
@@ -1338,7 +1339,7 @@ async function instApp(){if(instEvt){instEvt.prompt();await instEvt.userChoice.c
   document.getElementById('inst-modal').style.display='flex';}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 // ---- Auto-actualización: si hay versión nueva publicada, recarga saltándose la caché ----
-const APP_V='20261203141811';
+const APP_V='20261203142318';
 async function checkV(){if(location.protocol!=='https:')return;try{const r=await fetch('version.json?_='+Date.now(),{cache:'no-store'});const j=await r.json();
   if(j.v&&j.v!==APP_V){const k='th_upd_'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');toast('🔄 Nueva versión, actualizando…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v),800);}}catch(e){}}
 checkV();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkV();});
@@ -1474,7 +1475,7 @@ function memPool(){const t=tod(),out=[],rv=revIds();
     else if(x.tipo.startsWith('bono_')||x.tipo==='descanso'||x.tipo==='futbol')out.push({k:'b:'+x.id,sym:TE[x.tipo]||'&#x1F39F;',f:x.fecha,vis:TE[x.tipo]||'&#x1F39F;',tit:x.persona+' usó: '+(TL[x.tipo]||x.tipo),txt:x.notas?'«'+esc(x.notas.slice(0,80))+'»':'Quedó registrado para la posteridad.'});
     else if(isPq(x)){const [vs,reto,res]=(x.notas||'').split(' · ');out.push({k:'p:'+x.id,sym:'&#x1F94A;',f:x.fecha,vis:'&#x1F94A;',tit:x.persona==='Empate'?'Empate en la arena: '+esc(vs||''):x.persona+' ganó un pique',txt:esc(vs||'')+' · '+esc(reto||'')});}
     else if(isHon(x)&&!rv.has(x.id)){const H=HON[honKey(x)];out.push({k:'h:'+x.id,sym:'&#x1F3C5;',f:x.fecha,vis:H.e,tit:x.persona+' recibió «'+H.n+'»',txt:'«'+esc(x.notas)+'»',btn:['Ver diploma',"viewHon('"+x.id+"')"]});}});
-  evDone().forEach(e=>{const st=evStand(e),R=st.R;if(R.st==='single'||R.st==='shared')out.push({k:'e:'+e.id,sym:EVK[e.k].e,f:e.fin,vis:EVK[e.k].e,tit:R.w.map(x=>x.persona).join(' y ')+(R.w.length>1?' fueron las perras':' fue la perra')+' de «'+e.n+'»',txt:R.w[0].pp+' PP en '+EVK[e.k].n.toLowerCase()+(st.surv.length?' · Sobrevivieron: '+esc(st.surv.join(', ')):''),btn:['Ver clasificación',"openEv('"+e.id+"')"]});});
+  evDone().forEach(e=>{const st=evStand(e),R=st.R;if(R.st==='single'||R.st==='shared')out.push({k:'e:'+e.id,sym:EVK[e.k].e,f:e.fin,vis:EVK[e.k].e,tit:R.w.map(x=>x.persona).join(' y ')+(R.w.length>1?' fueron las perras':' fue la perra')+' de «'+e.n+'»',txt:R.w[0].pp+' PP en '+EVK[e.k].n.toLowerCase()+(st.surv.length?' · Sobrevivieron: '+esc(st.surv.join(', ')):''),btn:['Ver diploma',"viewEvDip('"+e.id+"')"]});});
   excuses().filter(x=>x.fecha<=t).forEach(x=>out.push({k:'x:'+x.id,sym:'&#x1F9F1;',f:x.fecha,vis:'&#x1F9F1;',tit:'Excusa mítica de '+x.who,txt:'«'+esc(x.txt.slice(0,110))+'»'+(x.tot?' · '+x.tot+' reacciones':''),btn:['Ir al muro','openMuro()']}));
   allMonths().filter(m=>m<curM()&&!isDes(m)).forEach(m=>{const R=resolveM(getRes(m));if(R.st==='single'||R.st==='shared'){const th=THEMES[dipTheme(m,dipSalt(m))];out.push({k:'d:'+m,sym:'&#x1F3C6;',f:m+'-28',vis:'&#x1F3C6;',tit:(R.st==='shared'?'Perras compartidas':'Perra del Mes')+' de '+fmtM(m)+': '+R.w.map(x=>x.persona).join(' y '),txt:'Con '+R.w[0].pp+' PP. Diploma de tema «'+th.n+'».',btn:['Ver diploma',"hallMes='"+m+"';renderH();document.getElementById('dwrap').scrollIntoView({behavior:'smooth',block:'center'})"]});}});
   return out;}
@@ -1586,7 +1587,7 @@ function evBanner(){const ev=evOn(tod());return ev.map(e=>{const st=evStand(e),R
   return'<div class="evb clk" onclick="openEv(\''+e.id+'\')"><div class="e">'+EVK[e.k].e+'</div><div><b>'+esc(e.n)+' · hasta el '+fdm(e.fin)+'</b><span>'+EVK[e.k].d+'<br>'+l+' · toca para ver la clasificación</span></div></div>';}).join('');}
 function openEv(id){const e=events().find(x=>x.id===id);if(!e)return;const st=evStand(e),R=st.R,t=tod(),hide=e.ini>t&&!EVC.adm;if(hide)return toast('Es un evento sorpresa 🤫',false);
   const res=!st.done?'<div class="cmp-v" style="background:#1a1000;border-color:#5a3a00">'+(e.ini>t?'Empieza el '+fdm(e.ini)+'.':'En curso hasta el '+fdm(e.fin)+'.')+' Quien más PP sume en estas fechas será la <b>Perra del evento</b> (desempate por sábados). Quien termine con 0 PP se lleva la medalla <b>Superviviente</b>.</div>'
-    :'<div class="cmp-v">'+(R.st==='single'||R.st==='shared'?'&#x1F480; Perra del evento: <b>'+R.w.map(x=>esc(x.persona)).join(' y ')+'</b> ('+R.w[0].pp+' PP). ':R.st==='desierto'?'&#x26A0;&#xFE0F; Empate a '+R.w.length+': sin perra. ':'Nadie cayó. ')+(st.surv.length?'&#x1F607; Supervivientes: <b>'+st.surv.map(esc).join(', ')+'</b>.':'')+'</div>';
+    :((R.st==='single'||R.st==='shared')?'<button class="btn bp" style="width:100%;margin:10px 0" onclick="viewEvDip(\''+e.id+'\')">&#x1F4DC; Ver diploma del evento</button>':'')+'<div class="cmp-v">'+(R.st==='single'||R.st==='shared'?'&#x1F480; Perra del evento: <b>'+R.w.map(x=>esc(x.persona)).join(' y ')+'</b> ('+R.w[0].pp+' PP). ':R.st==='desierto'?'&#x26A0;&#xFE0F; Empate a '+R.w.length+': sin perra. ':'Nadie cayó. ')+(st.surv.length?'&#x1F607; Supervivientes: <b>'+st.surv.map(esc).join(', ')+'</b>.':'')+'</div>';
   openMdl(EVK[e.k].e+' '+esc(e.n),'<div class="pf-xpt">'+fdm(e.ini)+' – '+fdm(e.fin)+' · '+EVK[e.k].n+': '+EVK[e.k].d+'</div>'+res
     +'<div class="ev-m">Clasificación del evento</div>'+st.rows.map((x,i)=>'<div class="ev-it'+(R.w.some(w=>w.persona===x.persona)&&R.st!=='none'?' now':'')+'"><div class="e">'+(x.pp<=0?'&#x1F607;':R.w.some(w=>w.persona===x.persona)&&R.st!=='desierto'?'&#x1F480;':(i+1))+'</div><div class="t"><b>'+esc(x.persona)+'</b><small>'+x.fal+' faltas · '+x.sabs+' sábados</small></div><div class="dt-pp '+(x.pp>0?'up':x.pp<0?'dn':'z')+'">'+x.pp+' PP</div></div>').join(''));}
 function renderEvBanners(){const h=evBanner();['reg-ev','hall-ev'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=h;});}
@@ -1689,11 +1690,29 @@ const HON={
  abuelo:{n:'Favorito del Abuelo Homosexual',e:'&#x1F474;',wm:'FAVORITO',br:'&#x1F308; Premio Honorífico Extraordinario &#x1F308;',hy:'Por designación personal e irrevocable del abuelo, el Tribunal distingue a',tit:'&#x1F474; FAVORITO DEL ABUELO HOMOSEXUAL &#x1F308;',bg:'#fffdf8',ink:'#2a1a3a',acc:'#8a3ffc',acc2:'#e0287a',mut:'#7a6a8a',line:'#e4d4f4',f:"'Playfair Display',serif",pat:'linear-gradient(90deg,rgba(228,3,3,.07),rgba(255,140,0,.07),rgba(255,237,0,.07),rgba(0,128,38,.07),rgba(36,64,142,.07),rgba(115,41,130,.07))',ns:.9,ui:'#c07cff',uib:'#140a1c',uibd:'#4a2a6a',
   t:['Por ser, sin discusión posible, el ojito derecho del abuelo. El resto del grupo lo sabe y lo acepta.','Por recibir siempre la mejor porción, el mejor consejo y la mejor anécdota del abuelo.','Por esa complicidad con el abuelo que el resto del grupo mira con sana (y no tan sana) envidia.','Por haber sido elegido en una votación donde el único voto era el del abuelo. Y bastó.','Por ganarse al abuelo con encanto, buenos modales y algún que otro halago estratégico.','Por ser el único al que el abuelo perdona las faltas sin pedir justificante.','Por tener línea directa con el abuelo y mensajes de buenos días garantizados.','Por su gran mérito: que el abuelo diga "este sí que vale" cada vez que pasa.','Por figurar en el testamento sentimental del abuelo en primer lugar.','Por ser el nieto adoptivo oficial del grupo, con todos los privilegios que conlleva.']}
 };
+// Diplomas de evento (se generan solos al terminar cada evento; no se guardan)
+Object.assign(HON,{
+ ev_doble_falta:{n:'Diploma de evento',e:'&#x1F525;',wm:'x2',br:'&#x1F525; Diploma Especial de Evento &#x1F525;',hy:'Durante el evento, sumando el doble que nadie, cayó',tit:'',bg:'#fff4ea',ink:'#2a0f00',acc:'#ff6d00',acc2:'#c43e00',mut:'#9a6a48',line:'#ffd0a8',f:"'Bungee',sans-serif",pat:'radial-gradient(circle at 15% 85%,rgba(255,109,0,.15),transparent 35%),radial-gradient(circle at 85% 15%,rgba(255,45,120,.12),transparent 35%)',ns:.8,
+  t:['Cuando las faltas valían doble, decidió faltar el doble. Coherencia ante todo.','El Tribunal avisó de que esta semana no había piedad. No hubo piedad.','Su sofá lo celebró por partida doble.','Duplicó sus puntos sin duplicar su esfuerzo. Matemática perruna.']},
+ ev_doble_sabado:{n:'Diploma de evento',e:'&#x1F4C5;',wm:'SÁBADO',br:'&#x1F4C5; Diploma Especial de Evento &#x1F4C5;',hy:'Con los sábados valiendo oro, el Tribunal señala a',tit:'',bg:'#fffbea',ink:'#2a2000',acc:'#c9a227',acc2:'#8a6d1f',mut:'#8a7a5a',line:'#eedc9a',f:"'Cinzel',serif",pat:'radial-gradient(ellipse at top,rgba(201,162,39,.18),transparent 60%)',ns:.85,
+  t:['Los sábados valían el doble y aun así no los aprovechó.','Tenía el oro al alcance de la mano y prefirió la almohada.','El sábado salvador le esperaba con los brazos abiertos. Sigue esperando.']},
+ ev_amnistia:{n:'Diploma de evento',e:'&#x1F54A;&#xFE0F;',wm:'AMNISTÍA',br:'&#x1F54A;&#xFE0F; Diploma Especial de Evento &#x1F54A;&#xFE0F;',hy:'Ni con amnistía se libró',tit:'',bg:'#f5fbff',ink:'#0f2a3a',acc:'#2a8fd6',acc2:'#1a5a8a',mut:'#6a8aa0',line:'#bfe0f5',f:"'Playfair Display',serif",pat:'radial-gradient(circle at 50% 0,rgba(42,143,214,.12),transparent 60%)',ns:.9,
+  t:['Había amnistía y aun así encontró la manera de ser la perra. Talento puro.','El Tribunal perdonaba las faltas. Él inventó otras.','Indulto general para todos menos para su vergüenza.']},
+ ev_tematico:{n:'Diploma de evento',e:'&#x1F389;',wm:'EVENTO',br:'&#x1F389; Diploma Especial de Evento &#x1F389;',hy:'En plena celebración, el Tribunal distingue a',tit:'',bg:'#fdf6ff',ink:'#2a0a3a',acc:'#b030d6',acc2:'#7a1a9a',mut:'#8a6aa0',line:'#e8c8f5',f:"'Righteous',sans-serif",pat:'radial-gradient(circle at 20% 20%,rgba(176,48,214,.12),transparent 30%),radial-gradient(circle at 80% 80%,rgba(255,45,120,.1),transparent 30%)',ns:.85,
+  t:['Vino a la fiesta, pero no al gimnasio.','La temática era clara. Su ausencia, también.','Celebró el evento a su manera: desde el sofá.']}});
+const HON_OPTS=()=>({scale:2,width:1123,height:794,backgroundColor:getComputedStyle(document.getElementById('dhon')).getPropertyValue('--dbg').trim()||'#ffffff',useCORS:true,onclone:doc=>{const c=doc.getElementById('dhon');c.style.transform='none';c.style.position='relative';}});
+const honName=()=>'diploma-'+(document.getElementById('hnom').textContent||'').toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g,'-')+'.png';
+async function dlHon(){toast('Generando...');try{const c=await html2canvas(document.getElementById('dhon'),HON_OPTS());const a=document.createElement('a');a.download=honName();a.href=c.toDataURL('image/png');a.click();toast('Descargado');}catch(e){console.error(e);toast('Error',false);}}
+async function shareHon(){toast('Generando...');try{const c=await html2canvas(document.getElementById('dhon'),HON_OPTS());await shareCanvas(c,honName(),'📜 '+document.getElementById('htit').textContent+' · '+document.getElementById('hnom').textContent);}catch(e){console.error(e);toast('Error',false);}}
+function viewEvDip(id){const e=events().find(x=>x.id===id);if(!e)return;const st=evStand(e),R=st.R;if(!(R.st==='single'||R.st==='shared'))return toast('Este evento no tiene perra',false);
+  const H=HON['ev_'+e.k],txt=H.t[hstr(e.id)%H.t.length];openHon();document.getElementById('hon-form').style.display='none';
+  showHon('ev_'+e.k,R.w.map(x=>x.persona).join(' y '),txt+' ('+R.w[0].pp+' PP)',e.fin+'T12:00:00');
+  document.getElementById('htit').innerHTML=H.e+' PERRA DE «'+esc(e.n).toUpperCase()+'» '+H.e;document.getElementById('hfec').textContent=fdm(e.ini)+' – '+fdm(e.fin)+(R.st==='shared'?' · título compartido':'');}
 const honKey=m=>m.tipo==='honorifico'?'psoe':m.tipo.slice(11);
 const isHon=m=>m.tipo==='honorifico'||(m.tipo.startsWith('honorifico_')&&HON[m.tipo.slice(11)]);
 const revIds=()=>new Set(S.movs.filter(x=>x.tipo==='revocado').map(x=>x.notas));
 let honLast='';
-function openHon(){document.getElementById('hon-tipo').innerHTML=Object.entries(HON).map(([k,h])=>'<option value="'+k+'">'+h.n+'</option>').join('');
+function openHon(){document.getElementById('hon-tipo').innerHTML=Object.entries(HON).filter(([k])=>!k.startsWith('ev_')).map(([k,h])=>'<option value="'+k+'">'+h.n+'</option>').join('');
   document.getElementById('hon-per').innerHTML='<option value="">-- ¿a quién? --</option>'+S.members.map(m=>'<option>'+m+'</option>').join('');
   document.getElementById('hon-form').style.display='flex';document.getElementById('hon-out').style.display='none';document.getElementById('hon-err').style.display='none';document.getElementById('hon-modal').style.display='flex';}
 function closeHon(){document.getElementById('hon-modal').style.display='none';}
