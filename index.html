@@ -135,7 +135,7 @@ tbody tr:last-child td{border-bottom:none}tbody tr:hover td{background:var(--s2)
 .dfr{display:flex;width:100%;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-top:14px;border-top:1px solid var(--dline);position:relative}
 .dfe{font-family:'DM Mono',monospace;font-size:13px;color:var(--dmut);letter-spacing:1px}
 .dsg{font-size:15px;color:var(--dmut);font-style:italic;margin-right:110px}
-.dse{position:absolute;bottom:34px;right:40px;width:96px;height:96px;border-radius:50%;background:var(--dbg);border:3px solid var(--dacc);box-shadow:0 0 0 6px color-mix(in srgb,var(--dacc) 18%,transparent);display:flex;align-items:center;justify-content:center;font-size:42px}
+.dse{position:absolute;bottom:34px;right:40px;width:96px;height:96px;border-radius:50%;background:var(--dbg);border:3px solid var(--dacc);box-shadow:0 0 0 6px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;font-size:42px}
 .dipnew{display:inline-flex;gap:6px;align-items:center}.dipnew input{background:var(--s2);border:1px solid var(--border);color:var(--text);font-family:'DM Mono',monospace;font-size:13px;padding:8px 10px;border-radius:5px;outline:none;width:80px;letter-spacing:4px}
 .ddk{position:absolute;font-size:46px;line-height:1;z-index:1;filter:drop-shadow(0 2px 0 rgba(0,0,0,.15))}.ddk.tl{top:40px;left:44px;transform:rotate(-12deg)}.ddk.tr{top:40px;right:44px;transform:rotate(12deg)}.ddk.bl{bottom:100px;left:44px;font-size:34px;opacity:.7;transform:rotate(-20deg)}
 .dpaw{font-size:22px;letter-spacing:10px;margin-top:14px;opacity:.85;position:relative}
@@ -323,6 +323,37 @@ tbody tr:last-child td{border-bottom:none}tbody tr:hover td{background:var(--s2)
 .bonos summary{list-style:none;cursor:pointer;padding:12px 14px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--t2);display:flex;align-items:center;gap:8px}
 .bonos summary::-webkit-details-marker{display:none}.bonos summary::after{content:'▾';margin-left:auto;transition:transform .2s}.bonos[open] summary::after{transform:rotate(180deg)}
 .bonos summary em{font-style:normal;letter-spacing:1px;color:var(--green);text-transform:none}.bonos .tg{padding:0 10px 10px}
+#cardv{display:none;position:fixed;inset:0;z-index:99996;background:radial-gradient(circle at 50% 30%,#2a0a1a,#050505 70%);flex-direction:column;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 10px calc(14px + env(safe-area-inset-bottom))}
+#cardv.on{display:flex}.cv-top{width:100%;display:flex;justify-content:space-between;align-items:center;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--mu)}.cv-top button{background:none;border:none;color:#fff;font-size:30px;cursor:pointer;line-height:1}
+.cv-stage{flex:1;width:100%;display:flex;align-items:center;justify-content:center;position:relative;min-height:0}
+.cv-wrap{position:relative;overflow:visible}#kcard{position:absolute;top:0;left:0;transform-origin:top left}
+.cv-wrap.in{animation:cvin .45s cubic-bezier(.2,1.3,.4,1)}@keyframes cvin{0%{transform:rotateY(80deg) scale(.7);opacity:0}100%{transform:none;opacity:1}}
+.cv-nav{flex:0 0 46px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.45);color:#fff;font-size:24px;line-height:1;cursor:pointer}.cv-nav[disabled]{opacity:.15}
+.cv-btns{display:flex;gap:8px;width:100%;max-width:440px;align-items:stretch;margin-top:10px}.cv-btns .btn{padding:13px 10px}.cv-btns .bp{flex:1}
+#kshot{position:fixed;left:-99999px;top:0;width:720px;height:1008px}
+/* carta 720x1008 */
+.kc{width:720px;height:1008px;border-radius:40px;padding:20px;box-sizing:border-box;background:var(--kfr);box-shadow:0 30px 60px rgba(0,0,0,.6);font-family:'Nunito',sans-serif;position:relative;overflow:hidden}
+.kc-in{height:100%;border-radius:26px;background:var(--kbg);color:var(--kink);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.kc-in::before{content:'';position:absolute;inset:0;background-image:var(--kpat);pointer-events:none;opacity:.9}
+.kc-hd{position:relative;display:flex;justify-content:space-between;align-items:center;padding:22px 28px 12px}
+.kc-st{font-family:var(--kf);font-size:30px;color:var(--kacc);line-height:1;max-width:470px}
+.kc-rar{font-family:'DM Mono',monospace;font-size:15px;letter-spacing:2px;padding:6px 12px;border-radius:20px;color:#fff;font-weight:700;white-space:nowrap}
+.kc-art{position:relative;margin:0 28px;height:450px;border-radius:22px;background:var(--kart);border:4px solid var(--kacc);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.kc-dec{position:absolute;font-size:46px;opacity:.85}.kc-dog{font-size:230px;line-height:1;position:relative;filter:drop-shadow(0 10px 0 rgba(0,0,0,.25))}
+.kc-acc{position:absolute;font-size:96px;transform:rotate(-14deg)}
+.kc-pp{position:absolute;top:16px;right:16px;background:#ff2d78;color:#fff;font-family:'Righteous',sans-serif;font-size:44px;padding:6px 18px;border-radius:18px;border:4px solid #fff;transform:rotate(6deg)}
+.kc-pet{position:absolute;bottom:14px;left:16px;background:rgba(0,0,0,.6);color:#fff;font-family:'DM Mono',monospace;font-size:16px;padding:6px 12px;border-radius:14px;letter-spacing:1px}
+.kc-nm{position:relative;padding:18px 28px 0;font-family:'Righteous',sans-serif;font-size:56px;line-height:1;color:var(--kink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.kc-q{position:relative;margin:10px 28px 0;font-family:var(--kf);font-size:30px;color:var(--kacc2);line-height:1.15}
+.kc-mt{position:relative;padding:10px 28px 0;font-family:'DM Mono',monospace;font-size:17px;color:var(--kmut);letter-spacing:1px}
+.kc-sts{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;padding:16px 28px 0}
+.kc-s{font-family:'DM Mono',monospace;font-size:15px;color:var(--kmut);letter-spacing:1px;text-transform:uppercase}.kc-s b{float:right;color:var(--kink);font-size:17px}.kc-s i{display:block;height:9px;border-radius:5px;background:rgba(127,127,127,.25);margin-top:5px;overflow:hidden}.kc-s i u{display:block;height:100%;background:var(--kacc)}
+.kc-fl{position:relative;margin:16px 28px 0;padding:14px 18px;border-radius:16px;background:rgba(0,0,0,.18);border-left:6px solid var(--kacc);font-size:23px;font-style:italic;line-height:1.35;color:var(--kink);overflow:hidden;max-height:200px}
+.kc-cert{margin-top:auto;position:relative;text-align:center;padding:0 28px 4px}.kc-cert div{font-size:30px;letter-spacing:6px;color:var(--kacc)}.kc-cert span{display:inline-block;margin-top:4px;font-family:'DM Mono',monospace;font-size:14px;letter-spacing:4px;color:var(--kmut);border:2px dashed var(--kmut);border-radius:10px;padding:6px 14px}
+.kc-ft{position:relative;display:flex;justify-content:space-between;align-items:center;padding:12px 28px 18px;font-family:'DM Mono',monospace;font-size:15px;color:var(--kmut);letter-spacing:2px}
+.kc.leg::after{content:'';position:absolute;inset:0;border-radius:40px;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 45%,rgba(255,230,120,.25) 50%,transparent 65%);background-size:250% 100%;animation:holo 3.5s linear infinite;pointer-events:none;mix-blend-mode:overlay}
+@keyframes holo{from{background-position:150% 0}to{background-position:-100% 0}}
+.cstrip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}.cmini{flex:0 0 auto;width:115px;height:161px;position:relative;cursor:pointer;scroll-snap-align:start;border-radius:8px}.cmini .kc{position:absolute;top:0;left:0;transform:scale(.16);transform-origin:top left;box-shadow:none}
 .foot{text-align:center;padding:28px 16px 36px;color:var(--mu);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;border-top:1px solid var(--border);margin-top:40px}
 .foot button{margin-top:10px;background:none;border:1px solid var(--border2);color:var(--t2);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;padding:6px 16px;border-radius:20px;cursor:pointer}
 .foot button:hover{border-color:#e30613;color:#ff4d5a}
@@ -692,6 +723,14 @@ tbody tr:last-child td{border-bottom:none}tbody tr:hover td{background:var(--s2)
 
 <div id="rep" aria-hidden="true"></div>
 
+<!-- CARTA COLECCIONABLE -->
+<div id="cardv" onclick="if(event.target===this)closeCard()">
+  <div class="cv-top"><span id="cv-count"></span><button onclick="closeCard()">&times;</button></div>
+  <div class="cv-stage" id="cv-stage"><div class="cv-wrap" id="cv-wrap"><div id="kcard"></div></div></div>
+  <div class="cv-btns"><button class="cv-nav" id="cv-prev" onclick="cardStep(-1)">&#x2039;</button><button class="btn bp" onclick="shareCard()">&#x1F4E4; Compartir por WhatsApp</button><button class="btn bg" onclick="dlCard()">&#x2B07;&#xFE0F;</button><button class="cv-nav" id="cv-next" onclick="cardStep(1)">&#x203A;</button></div>
+  <div id="kshot" aria-hidden="true"></div>
+</div>
+
 <!-- TECLADO PIN -->
 <div id="pinpad" onclick="if(event.target===this)pinClose()">
   <div class="pp-box">
@@ -893,7 +932,7 @@ function renderQ(){
 }
 function getF(){const mes=(document.getElementById('fmes')?.value||'').trim(),per=(document.getElementById('fper')?.value||'').trim(),tip=(document.getElementById('ftip')?.value||'').trim(),adm=(document.getElementById('fadm')?.value||'').trim();return[...S.movs].filter(m=>m.tipo!=='diploma'&&m.tipo!=='pique'&&(!mes||m.mes===mes)&&(!per||m.persona.trim()===per)&&(!tip||m.tipo.trim()===tip)&&(!adm||m.admin.trim()===adm)).sort((a,b)=>{const va=a[S.sk]||'',vb=b[S.sk]||'';return va<vb?S.sd:va>vb?-S.sd:0;});}
 function srt(k){S.sd=S.sk===k?-S.sd:-1;S.sk=k;renderT();}
-function renderT(){const mv=getF();document.getElementById('tcnt').textContent=mv.length+' movimiento'+(mv.length!==1?'s':'');const tb=document.getElementById('tbody');if(!tb)return;if(!mv.length){tb.innerHTML='<tr><td colspan="8"><div class="em">Sin movimientos</div></td></tr>';return;}tb.innerHTML=mv.map(m=>{const pp=m.puntos>0?'<span class="pb pos">+'+m.puntos+'</span>':m.puntos<0?'<span class="pb neg">'+m.puntos+'</span>':'<span class="pb z">0</span>';return'<tr><td style="white-space:nowrap">'+m.fecha+'</td><td style="font-weight:700">'+m.persona+'</td><td><span class="chip '+(TC[m.tipo]||'')+'">'+(TL[m.tipo]||m.tipo)+'</span></td><td style="text-align:center">'+pp+'</td><td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mu)" title="'+(m.notas||'')+'">'+(m.notas||'--')+'</td><td style="color:var(--mu)">'+m.admin+'</td><td style="color:var(--mu);white-space:nowrap">'+(m.creado_en?new Date(m.creado_en).toLocaleDateString('es-ES'):'--')+(m.synced?'':' <span title="Pendiente de confirmar">⏳</span>')+'</td><td style="white-space:nowrap">'+(EDITABLE.has(m.tipo)?'<button class="tact" title="Editar" onclick="editMov(\''+m.id+'\')">✏️</button>':'')+'<button class="tact" title="Anular" onclick="askDel(\''+m.id+'\')">🗑️</button></td></tr>';}).join('');}
+function renderT(){const mv=getF();document.getElementById('tcnt').textContent=mv.length+' movimiento'+(mv.length!==1?'s':'');const tb=document.getElementById('tbody');if(!tb)return;if(!mv.length){tb.innerHTML='<tr><td colspan="8"><div class="em">Sin movimientos</div></td></tr>';return;}tb.innerHTML=mv.map(m=>{const pp=m.puntos>0?'<span class="pb pos">+'+m.puntos+'</span>':m.puntos<0?'<span class="pb neg">'+m.puntos+'</span>':'<span class="pb z">0</span>';return'<tr><td style="white-space:nowrap">'+m.fecha+'</td><td style="font-weight:700">'+m.persona+'</td><td><span class="chip '+(TC[m.tipo]||'')+'">'+(TL[m.tipo]||m.tipo)+'</span></td><td style="text-align:center">'+pp+'</td><td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mu)" title="'+(m.notas||'')+'">'+(m.notas||'--')+'</td><td style="color:var(--mu)">'+m.admin+'</td><td style="color:var(--mu);white-space:nowrap">'+(m.creado_en?new Date(m.creado_en).toLocaleDateString('es-ES'):'--')+(m.synced?'':' <span title="Pendiente de confirmar">⏳</span>')+'</td><td style="white-space:nowrap">'+(m.puntos>0?'<button class="tact" title="Carta" onclick="openCard(\''+m.id+'\')">🃏</button>':'')+(EDITABLE.has(m.tipo)?'<button class="tact" title="Editar" onclick="editMov(\''+m.id+'\')">✏️</button>':'')+'<button class="tact" title="Anular" onclick="askDel(\''+m.id+'\')">🗑️</button></td></tr>';}).join('');}
 function renderMS(){const mes=document.getElementById('fmes')?.value||curM(),r=getRes(mes),e=document.getElementById('msum');if(!e)return;const R=resolveM(r);e.innerHTML=(isDes(mes)?DES_BAN:'')+r.map((x,i)=>{const w=inL(R.w,x),perra=w&&R.st!=='desierto',tie=w&&R.st==='desierto';return'<div class="qc'+(perra?' pk':tie?' qc-tie':'')+'"><div class="qrk">#'+(i+1)+'</div><div class="qn">'+(perra?'&#x1F480; ':tie?'&#x26A0;&#xFE0F; ':'')+x.persona+(perra&&R.st==='shared'?TAGS.shared:tie?TAGS.tie:inL(R.saved,x)?TAGS.saved:'')+'</div><div class="qp">'+x.pp+'</div><div class="ql">PP · '+fmtM(mes)+'</div><div class="qs"><span class="qi">&#x1F480; '+x.faltas+' faltas</span><span class="qi">&#x1F4C5; '+x.sabs+' rec.</span></div></div>';}).join('');}
 function clrF(){['fmes','fper','ftip','fadm'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=id==='fmes'?curM():'';});renderT();renderMS();}
 function expCSV(){const mv=getF();if(!mv.length)return toast('Nada que exportar',false);const rows=mv.map(m=>[m.fecha,m.persona,TL[m.tipo]||m.tipo,m.puntos,'"'+(m.notas||'').replace(/"/g,'""')+'"',m.admin,m.creado_en?new Date(m.creado_en).toLocaleDateString('es-ES'):''].join(','));const b=new Blob(['\ufeffFecha,Persona,Tipo,Puntos,Notas,Admin,Registrado\n'+rows.join('\n')],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tribunal-'+curM()+'.csv';a.click();toast('CSV exportado');}
@@ -1171,10 +1210,10 @@ function pfMain(){const p=PF.p,st=stats(p),lv=level(st),i=Math.max(0,S.members.i
     +card('bonos',bon,'&#x1F39F;&#xFE0F; Bonos')+card('premios',st.hon,'&#x1F3C5; Premios')+card('meses',st.clean,'&#x1F9FC; Meses limpios')+'</div>'
     +'<div class="pf-h">PP por mes</div><div class="pf-ch">'+(months.length?months.map(m=>{const d=isDes(m),v=d?0:getPP(p,m),w=winnersOf(m).includes(p);return'<div class="pf-b clk'+(d?' des':w?' win':'')+'" onclick="pfOpen(\'mes\',\''+m+'\')"><u>'+(d?'&#x1F3D6;':v)+'</u><i style="height:'+(d?6:Math.max(2,v/mx*80))+'px"></i><em>'+fmtM(m).slice(0,3)+'</em></div>';}).join(''):'<div style="color:var(--mu);font-size:12px">Sin datos todavía</div>')+'</div>'
     +'<div class="pf-h">Logros · '+md.size+'/'+ACH.length+'</div><div class="pf-md">'+ACH.map(a=>'<div class="md clk '+(md.has(a[0])?'on':'off')+'" onclick="pfOpen(\'logro\',\''+a[0]+'\')"><b>'+a[1]+'</b><span>'+a[2]+'</span><small>'+a[3]+'</small></div>').join('')+'</div>'
-    +'<button class="btn bp pf-rep" onclick="pfOpen(\'reporte\')">&#x1F4C4; Generar reporte en PDF</button>';}
+    +cardStrip(p)+'<button class="btn bp pf-rep" onclick="pfOpen(\'reporte\')">&#x1F4C4; Generar reporte en PDF</button>';}
 const dtItem=(ic,title,sub,note,pp,cls,extra)=>'<div class="dt-it'+(cls?' '+cls:'')+'"><div class="dt-ic">'+ic+'</div><div class="dt-tx"><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+(note?'<i>'+esc(note)+'</i>':'')+(extra||'')+'</div>'+(pp!==undefined&&pp!==null?'<div class="dt-pp '+(pp>0?'up':pp<0?'dn':'z')+'">'+(pp>0?'+':'')+pp+(typeof pp==='number'?' PP':'')+'</div>':'')+'</div>';
 function byMonth(list,fn){let out='',cur='';list.forEach(x=>{if(x.mes!==cur){cur=x.mes;out+='<div class="dt-mh">'+fmtM(cur)+'</div>';}out+=fn(x);});return out;}
-const movItem=x=>dtItem(TE[x.tipo]||'•',TL[x.tipo]||x.tipo,fDay(x.fecha),x.notas,x.puntos);
+const movItem=x=>{const h=dtItem(TE[x.tipo]||'•',TL[x.tipo]||x.tipo,fDay(x.fecha),x.notas,x.puntos);return x.puntos>0?h.replace('<div class="dt-it','<div onclick="openCard(\''+x.id+'\',PF.p)" class="clk dt-it'):h;};
 function pfOpen(k,arg){const p=PF.p,st=stats(p),el=document.getElementById('pf-detail');let t='',h='';
   const mv=S.movs.filter(x=>x.persona===p).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));
   if(k==='faltas'){t='&#x1F480; Faltas';const l=mv.filter(x=>PLUS.has(x.tipo));const c={};l.forEach(x=>c[x.tipo]=(c[x.tipo]||0)+1);
@@ -1234,7 +1273,7 @@ async function instApp(){if(instEvt){instEvt.prompt();await instEvt.userChoice.c
   document.getElementById('inst-modal').style.display='flex';}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 // ---- Auto-actualización: si hay versión nueva publicada, recarga saltándose la caché ----
-const APP_V='20261127192409';
+const APP_V='20261203074749';
 async function checkV(){if(location.protocol!=='https:')return;try{const r=await fetch('version.json?_='+Date.now(),{cache:'no-store'});const j=await r.json();
   if(j.v&&j.v!==APP_V){const k='th_upd_'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');toast('🔄 Nueva versión, actualizando…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v),800);}}catch(e){}}
 checkV();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkV();});
@@ -1282,6 +1321,83 @@ async function genRep(){if(!Object.values(RP.sec).some(Boolean))return toast('Ma
     if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text});return;}catch(e){if(e.name==='AbortError')return;}}
     const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);a.click();toast('PDF descargado');}
   catch(e){console.error(e);toast('No se pudo generar el PDF',false);}}
+// ---- Cartas coleccionables: una por cada movimiento que suma PP. Todo sale de un hash del id del movimiento, así que nunca cambia.
+// Para añadir estilos en el futuro: añadir al final con since = fecha de alta. Las cartas anteriores a esa fecha no lo usan y no cambian.
+const KSTY=[
+ {k:'pijos',n:'Gym de Pijos',since:'2026-01-01',f:"'Playfair Display',serif",ic:['&#x26F5;','&#x1F3BE;','&#x1F942;','&#x1F576;&#xFE0F;'],acc:['&#x1F576;&#xFE0F;','&#x1F3A9;','&#x1F9E2;'],pal:[{fr:'linear-gradient(135deg,#f6e7d8,#b9d3ee)',bg:'#fdfaf4',art:'linear-gradient(160deg,#cfe3f7,#f8d9d0)',ink:'#1d2a44',acc:'#1d4e89',acc2:'#c0476b',mut:'#7b8aa3'},{fr:'linear-gradient(135deg,#d9f0e3,#f7d6e0)',bg:'#fbfdf9',art:'linear-gradient(160deg,#e3f5ea,#fde1ea)',ink:'#213a2c',acc:'#2d6a4f',acc2:'#d16a8a',mut:'#7a9686'}],
+  fl:['Ha faltado porque tenía brunch en el club, cari.','Su entrenador personal se llama Borja y también ha faltado.','El náutico no transpira. Así no se puede entrenar.','Fue al gym, pero solo a la cafetería de la terraza.']},
+ {k:'psoe',n:'Estilo PSOE',since:'2026-01-01',f:"'Bebas Neue',sans-serif",ic:['&#x1F339;','&#x270A;','&#x1F339;','&#x1F4E2;'],acc:['&#x1F339;','&#x1F454;'],pal:[{fr:'linear-gradient(135deg,#e30613,#7a0008)',bg:'#fff5f4',art:'radial-gradient(circle,#ffd6d3,#ff8a80)',ink:'#2a0505',acc:'#e30613',acc2:'#a3000d',mut:'#9a5a55'}],
+  fl:['Ha faltado por motivos de agenda institucional.','Rectificar es de sabios; entrenar, de otros.','Comisión de investigación sobre su ausencia: en trámite.','Prometió ir. Era una promesa de campaña.']},
+ {k:'barrio',n:'Gym Cochambroso de Barrio',since:'2026-01-01',f:"'Special Elite',monospace",ic:['&#x1FAA3;','&#x1F529;','&#x1F6AC;','&#x1FAB3;'],acc:['&#x1F9E2;','&#x1F6AC;','&#x1FA74;'],pal:[{fr:'linear-gradient(135deg,#6b5a45,#2e261d)',bg:'#e8e1d3',art:'repeating-linear-gradient(45deg,#b9ab92 0 18px,#a89a80 18px 36px)',ink:'#2b241b',acc:'#8a4b1f',acc2:'#6b2f12',mut:'#7a6c58'}],
+  fl:['Las pesas están oxidadas, pero más oxidadas sus ganas.','La ducha solo tiene agua fría desde 2009.','Ni el del mostrador sabe cómo se llama.','El espejo está roto. Mejor, así no se ve.']},
+ {k:'camper',n:'Furgoneta Camper',since:'2026-01-01',f:"'Pacifico',cursive",ic:['&#x1F690;','&#x1F305;','&#x1F3C4;','&#x1F334;'],acc:['&#x1F9E2;','&#x1F576;&#xFE0F;','&#x1F33A;'],pal:[{fr:'linear-gradient(135deg,#ff9a3c,#1f8a8a)',bg:'#fff4e2',art:'linear-gradient(180deg,#ffb36b 0%,#ff7e5f 45%,#2a9d8f 46%,#21867a 100%)',ink:'#173c3c',acc:'#e76f51',acc2:'#1f8a8a',mut:'#6f8f8a'}],
+  fl:['Vanlife: dormir en un parking de Tarifa no cuenta como cardio.','Ha encontrado la paz interior. El gimnasio, no.','Wifi del área de autocaravanas: perfecto para mandar excusas.','La furgo no tiene barra de dominadas. Excusa aceptada... no.']},
+ {k:'juan',n:'Cena en Casa de Juan',since:'2026-01-01',f:"'Righteous',sans-serif",ic:['&#x1F377;','&#x1F35D;','&#x1F9C0;','&#x1F356;'],acc:['&#x1F377;','&#x1F374;','&#x1F96F;'],pal:[{fr:'linear-gradient(135deg,#c1121f,#5a0b0f)',bg:'#fffaf2',art:'repeating-conic-gradient(#e63946 0 25%,#fff 0 50%) 0 0/60px 60px',ink:'#3a1a10',acc:'#c1121f',acc2:'#7a3e12',mut:'#8a6a58'}],
+  fl:['Fue a cenar a casa de Juan y salió rodando.','Juan insistió con el tercer plato. Nadie le dijo que no.','La sobremesa en casa de Juan acabó a las 21:31. Casualidad.','Juan sacó el orujo. Fin del entrenamiento.']},
+ {k:'peru',n:'Estilo Perú',since:'2026-01-01',f:"'Bungee',sans-serif",ic:['&#x1F999;','&#x1F3D4;&#xFE0F;','&#x1F336;&#xFE0F;','&#x1F33D;'],acc:['&#x1F9E3;','&#x1F999;'],pal:[{fr:'linear-gradient(90deg,#d91023 0 33%,#fff 33% 66%,#d91023 66%)',bg:'#fffafa',art:'linear-gradient(180deg,#9ad1ff,#e9f6ff 55%,#7fb069 56%,#5a8f4b)',ink:'#3a0a0f',acc:'#d91023',acc2:'#8c0a16',mut:'#9a6a6e'}],
+  fl:['Se fue a Machu Picchu a buscar motivación. Volvió sin ella.','Un ceviche no sustituye una sentadilla.','Ni la llama le ha seguido el ritmo.','Ha subido los Andes en sueños. En el gym, cero escalones.']},
+ {k:'bolivia',n:'Estilo Bolivia',since:'2026-01-01',f:"'Bungee',sans-serif",ic:['&#x1F999;','&#x26F0;&#xFE0F;','&#x1F9C2;','&#x1F33F;'],acc:['&#x1F9E3;','&#x1F3A9;'],pal:[{fr:'linear-gradient(180deg,#d52b1e 0 33%,#f9e300 33% 66%,#007934 66%)',bg:'#fffdf2',art:'linear-gradient(180deg,#bfe3ff,#ffffff 60%,#e8e8e8)',ink:'#1f2a12',acc:'#007934',acc2:'#d52b1e',mut:'#7a7a5a'}],
+  fl:['Perdido en el Salar de Uyuni, que es muy grande.','A 3.600 m en La Paz cualquier escalera cuenta. Aquí no.','La altitud no justifica la vagancia a nivel del mar.','Ha mascado coca-cola light. No es lo mismo.']},
+ {k:'perubolivia',n:'Confederación Perú-Boliviana',since:'2026-01-01',f:"'Cinzel',serif",ic:['&#x1F999;','&#x1F91D;','&#x1F999;','&#x1F3D4;&#xFE0F;'],acc:['&#x1F451;','&#x1F396;&#xFE0F;'],pal:[{fr:'linear-gradient(135deg,#d91023,#f9e300 50%,#007934)',bg:'#fbf7ec',art:'linear-gradient(90deg,#ffd6d9,#fff7c2,#cfeedd)',ink:'#2a1a0a',acc:'#8c6d1f',acc2:'#d91023',mut:'#8a7a5a'}],
+  fl:['La Confederación duró tres años. Su constancia, tres días.','Unidos los Andes, separados sus pies del gimnasio.','Pacto histórico: dos países, cero sentadillas.','Protector de la Confederación y de su sofá.']},
+ {k:'vox',n:'Estilo VOX',since:'2026-01-01',f:"'Bebas Neue',sans-serif",ic:['&#x1F49A;','&#x1F402;','&#x1F1EA;&#x1F1F8;','&#x1F4AA;'],acc:['&#x1F576;&#xFE0F;','&#x1F9E2;'],pal:[{fr:'linear-gradient(135deg,#63be21,#2d6a0c)',bg:'#f6fbf1',art:'linear-gradient(180deg,#aa151b 0 25%,#f1bf00 25% 75%,#aa151b 75%)',ink:'#1c2a10',acc:'#4d9a1a',acc2:'#aa151b',mut:'#6f8a5a'}],
+  fl:['Ha defendido con firmeza la tradición del sofá.','Ni un paso atrás. Ni uno adelante tampoco.','Su ausencia ha sido declarada de interés patrio.','Quería ir, pero había que defender el aperitivo.']},
+ {k:'soros',n:'Fundación para la Perra Abierta',since:'2026-01-01',f:"'Playfair Display',serif",ic:['&#x1F3DB;&#xFE0F;','&#x1F393;','&#x1F4BC;','&#x1F4DC;'],acc:['&#x1F453;','&#x1F454;'],pal:[{fr:'linear-gradient(135deg,#1f3a5f,#0b1a2e)',bg:'#f4f6fa',art:'linear-gradient(160deg,#dde6f2,#b9c8de)',ink:'#122033',acc:'#1f3a5f',acc2:'#8a6d1f',mut:'#6a7a90'}],
+  fl:['Beca filantrópica concedida a la vagancia estructural.','Subvención anual para proyectos de sofá.','Informe de impacto: cero kilos levantados.','Memoria anual de la fundación. Capítulo 1: faltó.']},
+ {k:'mason',n:'Gran Logia del Hierro',since:'2026-01-01',f:"'Cinzel',serif",ic:['&#x1F4D0;','&#x1F53A;','&#x1F56F;&#xFE0F;','&#x1F441;&#xFE0F;'],acc:['&#x1F3A9;','&#x1F4D0;'],pal:[{fr:'linear-gradient(135deg,#d4af37,#5a4510)',bg:'#14110a',art:'repeating-conic-gradient(#111 0 25%,#eee 0 50%) 0 0/70px 70px',ink:'#f2e6c0',acc:'#d4af37',acc2:'#f0d27a',mut:'#a8955a'}],
+  fl:['Sus faltas son secreto de logia.','Grado 33 en el arte de la excusa.','Ritual del miércoles: no aparecer.','El Venerable Maestro tampoco fue.']},
+ {k:'nodo',n:'NO-DO · Parte Oficial',since:'2026-01-01',f:"'Special Elite',monospace",ic:['&#x1F39E;&#xFE0F;','&#x1F4FB;','&#x1F4DC;','&#x1F4F0;'],acc:['&#x1F3A9;','&#x1F4FB;'],pal:[{fr:'linear-gradient(135deg,#8a7350,#3a2c18)',bg:'#efe4cc',art:'radial-gradient(circle,#d8c7a0,#8f7a52)',ink:'#2e2414',acc:'#5a4424',acc2:'#7a2a12',mut:'#7f6a48'}],
+  fl:['Noticiario: ausencia confirmada en el gimnasio.','Hoy, en el NO-DO: un recluta que no se presentó.','Cartilla de racionamiento de ganas: agotada.','Inauguración del sofá nuevo. Asistencia: él.']},
+ {k:'espana',n:'Estilo España',since:'2026-01-01',f:"'Bebas Neue',sans-serif",ic:['&#x1F402;','&#x1F483;','&#x1F958;','&#x1F3B8;'],acc:['&#x1F483;','&#x1F3B8;'],pal:[{fr:'linear-gradient(180deg,#aa151b 0 25%,#f1bf00 25% 75%,#aa151b 75%)',bg:'#fffbea',art:'radial-gradient(circle,#ffe58a,#f1bf00)',ink:'#3a0a0a',acc:'#aa151b',acc2:'#c27c00',mut:'#9a6a40'}],
+  fl:['Más de siesta que de sentadilla.','Ha faltado: había partido y paella.','¡Olé tus faltas!','Se fue de tapas y las tapas ganaron.']},
+ {k:'borgona',n:'Tercios del Hierro · Aspa de Borgoña',since:'2026-01-01',f:"'Cinzel',serif",ic:['&#x2694;&#xFE0F;','&#x1F6E1;&#xFE0F;','&#x1F3F0;','&#x1F941;'],acc:['&#x1FA96;','&#x1F6E1;&#xFE0F;'],pal:[{fr:'linear-gradient(135deg,#b3001b,#4a000b)',bg:'#fbf8f2',art:'linear-gradient(45deg,transparent 46%,#b3001b 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#b3001b 46% 54%,transparent 54%),#f4efe4',ink:'#2a1408',acc:'#b3001b',acc2:'#7a5a1f',mut:'#8a705a'}],
+  fl:['Los Tercios no retrocedían. Él tampoco avanzó.','España no se rinde. Su espalda sí.','Flandes conquistado; el gimnasio, no.','Más cansado que un tercio después de Rocroi.']},
+ {k:'dormilon',n:'Estilo Dormilón',since:'2026-01-01',f:"'Pacifico',cursive",ic:['&#x1F319;','&#x2B50;','&#x1F4A4;','&#x1F6CC;'],acc:['&#x1F4A4;','&#x1F9E6;'],pal:[{fr:'linear-gradient(135deg,#3a2d7a,#0d0a26)',bg:'#121034',art:'radial-gradient(circle at 70% 30%,#fff7c2 0 8%,transparent 9%),radial-gradient(circle,#2c2670,#0d0a26)',ink:'#e8e6ff',acc:'#b8a6ff',acc2:'#ffd76a',mut:'#8f8abf'}],
+  fl:['Récord de siestas homologado.','Puso siete alarmas. Ganó la almohada.','Ha soñado que entrenaba. No cuenta.','Su cama tiene más horas de uso que su tarjeta del gym.']},
+ {k:'ugt',n:'Estilo UGT',since:'2026-01-01',f:"'Bebas Neue',sans-serif",ic:['&#x270A;','&#x1F4E3;','&#x1F6A9;','&#x1FAA7;'],acc:['&#x1F9E2;','&#x1F4E3;'],pal:[{fr:'linear-gradient(135deg,#e2001a,#6e000d)',bg:'#fff6f5',art:'linear-gradient(160deg,#ffd0cc,#ff7a6e)',ink:'#2a0606',acc:'#e2001a',acc2:'#8a0010',mut:'#9a5a55'}],
+  fl:['Convocó huelga de pesas. La secundó él solo.','Jornada de 35 horas... de sofá.','Liberado sindical del gimnasio.','Paro indefinido en sentadillas.']},
+ {k:'ccoo',n:'Estilo CCOO',since:'2026-01-01',f:"'Bebas Neue',sans-serif",ic:['&#x270A;','&#x1F4E3;','&#x1F6A9;','&#x1F4CB;'],acc:['&#x1F9E2;','&#x1F4CB;'],pal:[{fr:'linear-gradient(135deg,#c8102e,#3a0610)',bg:'#fff8f6',art:'repeating-linear-gradient(-45deg,#ffdcd6 0 22px,#ffc2b8 22px 44px)',ink:'#2a0606',acc:'#c8102e',acc2:'#3a0610',mut:'#9a5a55'}],
+  fl:['Comisiones Obreras del Hierro: comisión de faltas permanente.','Ha negociado un convenio con el sofá.','Asamblea a las 21:00. Al gym, ni a las 21:30.','Piquete informativo... para no ir.']}
+];
+const KQ=['Representas la vergüenza','Rojo rojez','Vago más que vago','Ni está ni se le espera','Vergüenza ajena certificada','Perra con denominación de origen','Campeón del «mañana voy»','Faltón de manual','Te mueves menos que un bolardo','Pereza nivel leyenda','El hierro te echa de menos','Tu mancuerna llora en silencio','Rey de la pachorra','Sofá-dependiente','Excusa premium','Hoy no. Mañana tampoco','Sudas menos que un pez','Perrería de autor','Vago profesional','Más quieto que una estatua','Experto en desaparecer','La vergüenza tiene tu cara','Récord de inmovilidad','Orgullo perruno','El sofá te quiere más que tú al gym'];
+const KDOGS=['&#x1F415;','&#x1F436;','&#x1F429;','&#x1F9AE;','&#x1F415;&#x200D;&#x1F9BA;'];
+const KPETS=['Toby','Lola','Rocky','Coco','Bimba','Thor','Kira','Chispa','Simba','Luna','Boby','Nala','Pancho','Trufa','Rufo','Canela','Duque','Perla','Tango','Churro','Kiko','Moka','Brutus','Pelusa','Zeus','Tobías','Peseta','Manolo','Fito','Chusky'];
+const KRAR=[[60,'COMÚN','#6b6b6b'],[85,'RARA','#1e6fd9'],[97,'ÉPICA','#8a2be2'],[100,'LEGENDARIA','linear-gradient(90deg,#b8860b,#ffd700,#b8860b)']];
+function cardData(m){const H=k=>hstr('card|'+k+'|'+m.id);const el=KSTY.filter(x=>x.since<=(m.fecha||'9999'));const pool=el.length?el:KSTY;
+  const sty=pool[H('sty')%pool.length],pal=sty.pal[H('pal')%sty.pal.length],rv=H('rar')%100,rar=KRAR.find(x=>rv<x[0]);
+  const st=['Pereza','Excusas','Sofá','Anti-hierro'].map((n,i)=>[n,40+H('s'+i)%60]);
+  return{m,sty,pal,rar,leg:rar[1]==='LEGENDARIA',dog:KDOGS[H('dog')%KDOGS.length],acc:sty.acc[H('acc')%sty.acc.length],pet:KPETS[H('pet')%KPETS.length],q:KQ[H('q')%KQ.length],fl:sty.fl[H('fl')%sty.fl.length],st,serial:'TH-'+H('ser').toString(16).toUpperCase().padStart(8,'0').slice(0,6),acx:20+H('ax')%50,acy:10+H('ay')%30};}
+function cardHTML(m){const d=cardData(m),p=d.pal,v='--kfr:'+p.fr+';--kbg:'+p.bg+';--kart:'+p.art+';--kink:'+p.ink+';--kacc:'+p.acc+';--kacc2:'+p.acc2+';--kmut:'+p.mut+';--kf:'+d.sty.f+';--kpat:none';
+  const dec=d.sty.ic.map((e,i)=>'<span class="kc-dec" style="'+['top:18px;left:18px','top:18px;right:150px','bottom:16px;right:18px','top:150px;left:24px'][i]+'">'+e+'</span>').join('');
+  return'<div class="kc'+(d.leg?' leg':'')+'" style="'+v+'"><div class="kc-in">'
+    +'<div class="kc-hd"><div class="kc-st">'+d.sty.n+'</div><div class="kc-rar" style="background:'+d.rar[2]+'">'+d.rar[1]+'</div></div>'
+    +'<div class="kc-art">'+dec+'<div class="kc-dog">'+d.dog+'</div><div class="kc-acc" style="left:calc(50% + '+d.acx+'px);top:'+d.acy+'px">'+d.acc+'</div><div class="kc-pp">+'+m.puntos+' PP</div><div class="kc-pet">MASCOTA: '+d.pet.toUpperCase()+'</div></div>'
+    +'<div class="kc-nm">'+esc(m.persona)+'</div><div class="kc-q">«'+d.q+'»</div>'
+    +'<div class="kc-mt">'+(TE[m.tipo]||'')+' '+(TL[m.tipo]||m.tipo).replace(/\s*\(.*\)/,'').toUpperCase()+' · '+fDay(m.fecha).toUpperCase()+'</div>'
+    +'<div class="kc-sts">'+d.st.map(([n,x])=>'<div class="kc-s">'+n+'<b>'+x+'</b><i><u style="width:'+x+'%"></u></i></div>').join('')+'</div>'
+    +'<div class="kc-fl">'+d.fl+(m.notas?'<br><span style="font-style:normal;font-size:17px;opacity:.75">Excusa registrada: «'+esc(m.notas.slice(0,90))+'»</span>':'')+'</div>'
+    +'<div class="kc-cert"><div>'+'★'.repeat(KRAR.indexOf(d.rar)+1)+'<span style="opacity:.25;border:none;padding:0;font-size:30px;letter-spacing:6px;color:inherit">'+'★'.repeat(3-KRAR.indexOf(d.rar))+'</span></div><span>CERTIFICADO OFICIAL DE PUNTO DE PERRA</span></div>'
+    +'<div class="kc-ft"><span>'+d.serial+'</span><span>🐕 TRIBUNAL DEL HIERRO</span></div></div></div>';}
+const cardsOf=p=>S.movs.filter(x=>x.puntos>0&&(!p||x.persona===p)).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))||String(b.creado_en).localeCompare(String(a.creado_en)));
+let CV={list:[],i:0};
+function openCard(id,p){const m=S.movs.find(x=>x.id===id);if(!m)return;CV.list=cardsOf(p||null);if(!p)CV.list=cardsOf(m.persona);CV.i=Math.max(0,CV.list.findIndex(x=>x.id===id));
+  document.getElementById('cardv').classList.add('on');cardDraw();snd([[784,.05],[1047,.12]]);}
+function closeCard(){document.getElementById('cardv').classList.remove('on');}
+function cardStep(d){const n=CV.i+d;if(n<0||n>=CV.list.length)return;CV.i=n;cardDraw();snd([[660,.03]]);}
+function cardFit(){const st=document.getElementById('cv-stage'),w=document.getElementById('cv-wrap'),k=document.getElementById('kcard');if(!st||!st.clientWidth)return;
+  const sc=Math.min((st.clientWidth-8)/720,(st.clientHeight-8)/1008);k.style.transform='scale('+sc+')';w.style.width=720*sc+'px';w.style.height=1008*sc+'px';}
+function cardDraw(){const m=CV.list[CV.i];if(!m)return;document.getElementById('kcard').innerHTML=cardHTML(m);cardFit();
+  const w=document.getElementById('cv-wrap');w.classList.remove('in');void w.offsetWidth;w.classList.add('in');
+  document.getElementById('cv-count').textContent='CARTA '+(CV.i+1)+' DE '+CV.list.length+' · '+m.persona.toUpperCase();
+  document.getElementById('cv-prev').disabled=CV.i<=0;document.getElementById('cv-next').disabled=CV.i>=CV.list.length-1;}
+window.addEventListener('resize',()=>{if(document.getElementById('cardv')?.classList.contains('on'))cardFit();});
+(()=>{let x0=null;document.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('#cv-stage'))x0=e.touches[0].clientX;},{passive:true});
+  document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)cardStep(dx<0?1:-1);},{passive:true});})();
+async function cardCanvas(){const m=CV.list[CV.i],box=document.getElementById('kshot');box.innerHTML=cardHTML(m);const el=box.querySelector('.kc');el.classList.remove('leg');el.style.boxShadow='none';
+  try{return await html2canvas(el,{scale:1.5,width:720,height:1008,backgroundColor:null,useCORS:true,onclone:doc=>{doc.getElementById('kshot').style.left='0';}});}finally{box.innerHTML='';}}
+async function shareCard(){const m=CV.list[CV.i];if(!m)return;toast('Generando carta...');try{const c=await cardCanvas(),d=cardData(m);await shareCanvas(c,'carta-'+d.serial+'.png','🃏 Carta de Perra '+d.serial+' · '+m.persona+' · «'+d.q+'»');}catch(e){console.error(e);toast('Error al generar',false);}}
+async function dlCard(){const m=CV.list[CV.i];if(!m)return;try{const c=await cardCanvas(),a=document.createElement('a');a.download='carta-'+cardData(m).serial+'.png';a.href=c.toDataURL('image/png');a.click();toast('Descargada');}catch(e){toast('Error',false);}}
+function cardStrip(p){const l=cardsOf(p);return'<div class="pf-h">&#x1F0CF; Colección de cartas · '+l.length+'</div>'+(l.length?'<div class="cstrip">'+l.map(m=>'<div class="cmini" onclick="openCard(\''+m.id+'\','+qn(p)+')">'+cardHTML(m)+'</div>').join('')+'</div>':'<div class="pf-xpt">Sin cartas. Cada punto de perra genera una.</div>');}
 function hstr(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 function dipSalt(m){const ms=S.movs.filter(x=>x.tipo==='diploma'&&x.mes===m).sort((a,b)=>String(a.creado_en).localeCompare(String(b.creado_en)));return ms.length?ms[ms.length-1].notas:'';}
 const dipTheme=(m,salt)=>hstr('tema|'+m+'|'+salt)%THEMES.length;
