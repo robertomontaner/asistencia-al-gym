@@ -903,7 +903,7 @@ function descErr(p,f){const d=new Date(f+'T12:00:00'),wd=(d.getDay()+6)%7;// 0 =
   if(wk.some(x=>x.tipo==='descanso'))return p+' ya ha usado su día de descanso esta semana.';
   // días entrenados = días laborables anteriores de esa semana sin falta ni incidencia
   const mon=new Date(wkOf(f)+'T12:00:00');let ok=0;
-  for(let i=0;i<wd;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);const k=x.toISOString().slice(0,10);if(!isDes(k.slice(0,7))&&!wk.some(m=>m.fecha===k&&(PLUS.has(m.tipo)||m.tipo==='descanso'||m.tipo==='futbol')))ok++;}
+  for(let i=0;i<wd;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);const k=x.toISOString().slice(0,10);if(!wk.some(m=>m.fecha===k&&(PLUS.has(m.tipo)||m.tipo==='descanso'||m.tipo==='futbol')))ok++;}
   if(ok<2)return 'Para el día de descanso hay que haber entrenado 2 días antes esa semana ('+p+' lleva '+ok+').';
   return '';}
 // ---- Resolución del mes (Art. 10). Pura: la usan el Hall, el resumen y el simulador ----
@@ -1342,7 +1342,7 @@ async function instApp(){if(instEvt){instEvt.prompt();await instEvt.userChoice.c
   document.getElementById('inst-modal').style.display='flex';}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 // ---- Auto-actualización: si hay versión nueva publicada, recarga saltándose la caché ----
-const APP_V='20261205082600';
+const APP_V='20261205082933';
 async function checkV(){if(location.protocol!=='https:')return;try{const r=await fetch('version.json?_='+Date.now(),{cache:'no-store'});const j=await r.json();
   if(j.v&&j.v!==APP_V){const k='th_upd_'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');toast('🔄 Nueva versión, actualizando…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v),800);}}catch(e){}}
 checkV();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkV();});
