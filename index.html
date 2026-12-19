@@ -251,6 +251,7 @@ tbody tr:last-child td{border-bottom:none}tbody tr:hover td{background:var(--s2)
 .pqc-it input{width:18px;height:18px;accent-color:var(--pink);flex-shrink:0}.pqc-it span{flex:1}.pqc-it.off span{color:var(--mu);text-decoration:line-through}
 .pqc-it em{font-style:normal;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--yellow);border:1px solid var(--ydim);border-radius:8px;padding:1px 6px}
 .pqc-it button{background:none;border:none;color:var(--mu);font-size:18px;cursor:pointer;padding:0 4px}
+.fp-hint{font-family:'DM Mono',monospace;font-size:10px;color:var(--mu);letter-spacing:.5px;margin-top:6px}.fp-hint a{color:var(--pink);cursor:pointer;text-decoration:underline}
 .pchips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 @media(min-width:700px){.pchips{grid-template-columns:repeat(4,1fr)}}
 .pchip{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 6px 8px;background:var(--s2);border:2px solid var(--border);border-radius:12px;cursor:pointer;color:var(--text);transition:transform .1s,border-color .15s,background .15s;-webkit-tap-highlight-color:transparent}
@@ -442,7 +443,7 @@ tbody tr:last-child td{border-bottom:none}tbody tr:hover td{background:var(--s2)
   <div class="card">
     <div class="fg">
       <div class="fv"><label>&#x1F4C5; Fecha</label><input type="date" id="ff"></div>
-      <div class="fv" style="grid-column:1/-1"><label>&#x1F480; El Faltón</label><select id="fp" style="display:none"><option value="">-- quien ha fallado? --</option></select><div class="pchips" id="fp-chips"></div></div>
+      <div class="fv" style="grid-column:1/-1"><label>&#x1F480; El Faltón</label><select id="fp" style="display:none"><option value="">-- quien ha fallado? --</option></select><div class="pchips" id="fp-chips"></div><div class="fp-hint" id="fp-hint"></div></div>
     </div>
     <div class="st" style="margin-top:20px"><span>&#x2696;&#xFE0F;</span> Que ha hecho ahora?</div>
     <div class="tg">
@@ -455,6 +456,7 @@ tbody tr:last-child td{border-bottom:none}tbody tr:hover td{background:var(--s2)
     <details class="bonos" id="bonos"><summary><span>&#x1F39F;&#xFE0F;</span> Bonos <em id="bonos-sel"></em></summary>
     <div class="tg">
       <div class="tc" data-t="futbol" onclick="selT(this)"><div class="ti">&#x26BD;</div><div class="tn">Lunes libre por fútbol</div><div class="tp">0 PP · Jugaste fútbol el domingo</div></div>
+      <div class="tc" data-t="bono_enfermedad" onclick="selT(this)"><div class="ti">&#x1F912;</div><div class="tn">Bono Enfermedad</div><div class="tp">Anula la falta de ese día · Con justificante</div></div>
       <div class="tc" data-t="descanso" onclick="selT(this)"><div class="ti">&#x1F634;</div><div class="tn">Día de descanso</div><div class="tp">Anula la falta de ese día · Tras 2 entrenos esa semana</div></div>
       <div class="tc" data-t="recuperacion" onclick="selT(this)"><div class="ti">&#x1F4C5;</div><div class="tn">Sabado Salvador</div><div class="tp">-1 PP · Si tiene puntos</div></div>
       <div class="tc" data-t="bono_espana" onclick="selT(this)"><div class="ti">&#x1F1EA;&#x1F1F8;</div><div class="tn">Bono Salvar España</div><div class="tp">-1 PP · Acto de partido político ese día</div></div>
@@ -483,7 +485,7 @@ tbody tr:last-child td{border-bottom:none}tbody tr:hover td{background:var(--s2)
     <div class="fb">
       <div class="fv"><label>Mes</label><input type="month" id="fmes" onchange="renderT();renderMS()"></div>
       <div class="fv"><label>Persona</label><select id="fper" onchange="renderT();renderMS()"><option value="">Todos</option></select></div>
-      <div class="fv"><label>Tipo</label><select id="ftip" onchange="renderT();renderMS()"><option value="">Todos</option><option value="falta">Falta</option><option value="recuperacion">Sabado Salvador</option><option value="vagueo">Vagueo</option><option value="engano">Engano</option><option value="corto">Entreno insuficiente</option><option value="tarde">Llegada tarde</option><option value="bono_espana">Bono Salvar España</option><option value="bono_cita">Bono Cita con Mujer</option><option value="bono_aprobado">Bono Aprobado General</option><option value="descanso">Día de descanso</option><option value="futbol">Lunes libre por fútbol</option></select></div>
+      <div class="fv"><label>Tipo</label><select id="ftip" onchange="renderT();renderMS()"><option value="">Todos</option><option value="falta">Falta</option><option value="recuperacion">Sabado Salvador</option><option value="vagueo">Vagueo</option><option value="engano">Engano</option><option value="corto">Entreno insuficiente</option><option value="tarde">Llegada tarde</option><option value="bono_espana">Bono Salvar España</option><option value="bono_cita">Bono Cita con Mujer</option><option value="bono_aprobado">Bono Aprobado General</option><option value="descanso">Día de descanso</option><option value="futbol">Lunes libre por fútbol</option><option value="bono_enfermedad">Bono Enfermedad</option></select></div>
       <div class="fv"><label>Admin</label><select id="fadm" onchange="renderT();renderMS()"><option value="">Todos</option></select></div>
     </div>
     <button class="btn bg bs" onclick="clrF()">&#x2715; Limpiar</button>
@@ -678,6 +680,7 @@ tbody tr:last-child td{border-bottom:none}tbody tr:hover td{background:var(--s2)
     <li>Lesiones o enfermedades justificadas impiden sumar PP durante el periodo.</li>
     <li>Pruebas válidas: informe médico, foto de medicación, o prueba razonable aceptada por el grupo.</li>
     <li>Rechazados automáticamente: <em>"me dolía un poco la cabeza"</em>, <em>"no tenía ganas"</em>, <em>"hacía frío"</em>.</li>
+    <li>Se registra con el <strong>&#x1F912; Bono Enfermedad</strong> (Bonos), uno por cada día de baja, indicando el motivo en Notas. Anula la falta de ese día.</li>
   </ul></div>
 
   <!-- TÍTULO IV -->
@@ -882,9 +885,9 @@ const tod=()=>new Date().toISOString().split('T')[0];
 const curM=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');};
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const fmtM=ym=>{if(!ym)return'--';const[y,m]=ym.split('-');return MES[+m-1]+' '+y;};
-const TL={falta:'Falta',recuperacion:'Sabado Salvador',vagueo:'Vagueo en el gym',engano:'Engano al Jurado',corto:'Tiempo de entrenamiento insuficiente',tarde:'Llegada tarde (no entrenaba a las 21:30)',desierto:'Mes declarado desierto',reabierto:'Mes reabierto',honorifico:'Perra del PSOE (honorífico)',honorifico_choco:'Perrita Chocolatera (honorífico)',honorifico_abuelo:'Favorito del Abuelo Homosexual (honorífico)',revocado:'Premio revocado',bono_espana:'Bono Salvar España',bono_cita:'Bono Cita con Mujer',bono_aprobado:'Bono Aprobado General',descanso:'Día de descanso',futbol:'Lunes libre por fútbol'};
-const TC={falta:'cf',recuperacion:'cr',vagueo:'cv',engano:'ce',corto:'cy',tarde:'cc',desierto:'cy',reabierto:'cr',honorifico:'cf',honorifico_choco:'cv',honorifico_abuelo:'ce',revocado:'cr',bono_espana:'cr',bono_cita:'cr',bono_aprobado:'cr',descanso:'cc',futbol:'cr'};
-const TE={falta:'&#x1F480;',recuperacion:'&#x1F4C5;',vagueo:'&#x1F6CB;',engano:'&#x1F925;',corto:'&#x23F1;',tarde:'&#x1F422;',desierto:'&#x1F3D6;',reabierto:'&#x1F513;',honorifico:'&#x1F339;',honorifico_choco:'&#x1F36B;',honorifico_abuelo:'&#x1F474;',revocado:'&#x274C;',bono_espana:'&#x1F1EA;&#x1F1F8;',bono_cita:'&#x1F498;',bono_aprobado:'&#x1F393;',descanso:'&#x1F634;',futbol:'&#x26BD;'};
+const TL={falta:'Falta',recuperacion:'Sabado Salvador',vagueo:'Vagueo en el gym',engano:'Engano al Jurado',corto:'Tiempo de entrenamiento insuficiente',tarde:'Llegada tarde (no entrenaba a las 21:30)',desierto:'Mes declarado desierto',reabierto:'Mes reabierto',honorifico:'Perra del PSOE (honorífico)',honorifico_choco:'Perrita Chocolatera (honorífico)',honorifico_abuelo:'Favorito del Abuelo Homosexual (honorífico)',revocado:'Premio revocado',bono_espana:'Bono Salvar España',bono_cita:'Bono Cita con Mujer',bono_aprobado:'Bono Aprobado General',descanso:'Día de descanso',futbol:'Lunes libre por fútbol',bono_enfermedad:'Bono Enfermedad'};
+const TC={falta:'cf',recuperacion:'cr',vagueo:'cv',engano:'ce',corto:'cy',tarde:'cc',desierto:'cy',reabierto:'cr',honorifico:'cf',honorifico_choco:'cv',honorifico_abuelo:'ce',revocado:'cr',bono_espana:'cr',bono_cita:'cr',bono_aprobado:'cr',descanso:'cc',futbol:'cr',bono_enfermedad:'cc'};
+const TE={falta:'&#x1F480;',recuperacion:'&#x1F4C5;',vagueo:'&#x1F6CB;',engano:'&#x1F925;',corto:'&#x23F1;',tarde:'&#x1F422;',desierto:'&#x1F3D6;',reabierto:'&#x1F513;',honorifico:'&#x1F339;',honorifico_choco:'&#x1F36B;',honorifico_abuelo:'&#x1F474;',revocado:'&#x274C;',bono_espana:'&#x1F1EA;&#x1F1F8;',bono_cita:'&#x1F498;',bono_aprobado:'&#x1F393;',descanso:'&#x1F634;',futbol:'&#x26BD;',bono_enfermedad:'&#x1F912;'};
 const getPP=(p,m)=>perd(p,m)?0:S.movs.filter(x=>x.persona===p&&x.mes===m).reduce((a,x)=>a+effPts(x),0);
 // Meses desiertos: sin Perra del Mes, nadie suma PP.
 // DESIERTOS son los de serie; desde el Hall se declaran/reabren con movimientos 'desierto'/'reabierto' (manda el último).
@@ -920,16 +923,16 @@ const EVK={doble_falta:{n:'Faltas x2',e:'&#x1F525;',d:'Cada falta, vagueo, tarda
 function events(){return S.movs.filter(x=>x.tipo==='evento').map(x=>{let j={};try{j=JSON.parse(x.notas||'{}');}catch(e){}return{id:x.id,ini:x.fecha,fin:j.fin||x.fecha,k:EVK[j.k]?j.k:'tematico',n:j.n||'Evento'};}).sort((a,b)=>a.ini.localeCompare(b.ini));}
 const evOn=f=>events().filter(e=>f>=e.ini&&f<=e.fin);
 // El día de descanso anula las faltas de esa persona ese mismo día
-const restOn=(p,f)=>S.movs.some(m=>m.tipo==='descanso'&&m.persona===p&&m.fecha===f);
+const restOn=(p,f)=>S.movs.some(m=>(m.tipo==='descanso'||m.tipo==='bono_enfermedad')&&m.persona===p&&m.fecha===f);
 function effPts(x,noRest){if(!x.puntos||!x.fecha)return x.puntos||0;if(!noRest&&PLUS.has(x.tipo)&&restOn(x.persona,x.fecha))return 0;const ev=evOn(x.fecha);if(!ev.length)return x.puntos;
   if(PLUS.has(x.tipo)){if(ev.some(e=>e.k==='amnistia'))return 0;if(ev.some(e=>e.k==='doble_falta'))return x.puntos*2;}
   if(x.tipo==='recuperacion'&&ev.some(e=>e.k==='doble_sabado'))return x.puntos*2;return x.puntos;}
 // Desglose del cálculo de PP de una persona en un mes: faltas, descansos, sábados y bonos
 function ppBreak(p,m){const mv=S.movs.filter(x=>x.persona===p&&x.mes===m&&!HIDDEN_T.has(x.tipo)),plus=mv.filter(x=>PLUS.has(x.tipo));
-  const fal=plus.reduce((a,x)=>a+effPts(x,true),0),des=plus.filter(x=>restOn(p,x.fecha)).reduce((a,x)=>a+effPts(x,true),0),nDes=mv.filter(x=>x.tipo==='descanso').length,
+  const fal=plus.reduce((a,x)=>a+effPts(x,true),0),des=plus.filter(x=>restOn(p,x.fecha)).reduce((a,x)=>a+effPts(x,true),0),nDes=mv.filter(x=>x.tipo==='descanso').length,nEnf=mv.filter(x=>x.tipo==='bono_enfermedad').length,
     sab=mv.filter(x=>x.tipo==='recuperacion').reduce((a,x)=>a+effPts(x),0),bon=mv.filter(x=>x.tipo.startsWith('bono_')).reduce((a,x)=>a+effPts(x),0);
-  return{fal,nFal:plus.length,des,nDes,sab,nSab:mv.filter(x=>x.tipo==='recuperacion').length,bon,perd:perd(p,m)};}
-function ppBreakTxt(p,m,pp){const b=ppBreak(p,m),pt=[];if(b.nFal)pt.push('+'+b.fal+' faltas');const sg=v=>(v<0?'−':'+')+Math.abs(v);if(b.nDes)pt.push(b.des?'−'+b.des+' 😴 descanso'+(b.nDes>1?'s':''):'😴 '+b.nDes+' descanso'+(b.nDes>1?'s':'')+' (sin falta que anular)');if(b.nSab)pt.push(sg(b.sab)+' 📅 sábado'+(b.nSab>1?'s':''));if(b.bon)pt.push(sg(b.bon)+' 🎟️ bonos');if(b.perd)pt.push('🎓 mes perdonado');
+  return{fal,nFal:plus.length,des,nDes,nEnf,sab,nSab:mv.filter(x=>x.tipo==='recuperacion').length,bon,perd:perd(p,m)};}
+function ppBreakTxt(p,m,pp){const b=ppBreak(p,m),pt=[];if(b.nFal)pt.push('+'+b.fal+' faltas');const sg=v=>(v<0?'−':'+')+Math.abs(v);if(b.nDes||b.nEnf){const lb=[b.nDes?'😴 descanso'+(b.nDes>1?'s':''):'',b.nEnf?'🤒 baja'+(b.nEnf>1?'s':''):''].filter(Boolean).join(' y ');pt.push(b.des?'−'+b.des+' '+lb:lb+' (sin falta que anular)');}if(b.nSab)pt.push(sg(b.sab)+' 📅 sábado'+(b.nSab>1?'s':''));if(b.bon)pt.push(sg(b.bon)+' 🎟️ bonos');if(b.perd)pt.push('🎓 mes perdonado');
   return pt.length?pt.join(' · ')+' = '+pp+' PP':'Sin movimientos';}
 const getRes=m=>{if(isDes(m))return S.members.map(p=>({persona:p,faltas:0,sabs:0,pp:0,desempate:false}));const dw=S.movs.find(x=>x.tipo==='desempate'&&x.mes===m)?.persona;return S.members.map(p=>{const xs=S.movs.filter(x=>x.persona===p&&x.mes===m&&x.tipo!=='desempate');return{persona:p,faltas:xs.filter(x=>x.tipo==='falta').length,sabs:xs.filter(x=>x.tipo==='recuperacion').length,pp:perd(p,m)?0:xs.reduce((a,x)=>a+effPts(x),0),perdonado:perd(p,m),desempate:p===dw};}).sort((a,b)=>{if(b.pp!==a.pp)return b.pp-a.pp;if(a.sabs!==b.sabs)return a.sabs-b.sabs;if(a.desempate&&!b.desempate)return -1;if(!a.desempate&&b.desempate)return 1;return 0;});};
 const lmsg=t=>{const e=document.getElementById('lmsg');if(e)e.textContent=t;};
@@ -955,7 +958,7 @@ function sendMov(mov){const p=(async()=>{await postMov(mov);for(let i=0;i<2;i++)
   SENT[mov.id]=p;p.then(st=>{if(st!=='ok'&&!document.getElementById('fx').classList.contains('on'))toast(st==='offline'?'📴 Sin conexión: se reintentará':'⚠️ No confirmado: se reintentará',false);});return p;}
 const ST_TXT={wait:'⏳ GUARDANDO EN EL TRIBUNAL…',ok:'✅ GUARDADO EN EL SHEETS',offline:'📴 SIN CONEXIÓN · SE REINTENTARÁ',fail:'⚠️ NO CONFIRMADO · SE REINTENTARÁ'};
 // ---- Anular / editar movimientos (se guarda una fila 'anulado' con notas = id; o se borra la fila en el Sheets) ----
-const EDITABLE=new Set(['futbol','descanso','falta','vagueo','corto','tarde','engano','recuperacion','bono_espana','bono_cita','bono_aprobado']);
+const EDITABLE=new Set(['bono_enfermedad','futbol','descanso','falta','vagueo','corto','tarde','engano','recuperacion','bono_espana','bono_cita','bono_aprobado']);
 function anulMov(id,quiet){const m=S.movs.find(x=>x.id===id);if(!m)return null;
   const a={id:uid(),fecha:tod(),persona:m.persona,tipo:'anulado',puntos:0,notas:id,admin:ADMIN,mes:m.mes,creado_en:new Date().toISOString(),synced:false};
   S.anul.push(a);S.movs=S.movs.filter(x=>x.id!==id);ls();sendMov(a);return{m,a};}
@@ -963,7 +966,7 @@ function askDel(id){const m=S.movs.find(x=>x.id===id);if(!m)return;askPin(()=>{c
   fxShow({c:'#18c8ff',big:'🗑️',lv:'MOVIMIENTO ANULADO · '+(TL[m.tipo]||m.tipo).toUpperCase(),sub:m.puntos?(m.puntos>0?'−':'+')+Math.abs(m.puntos)+' PP DEVUELTO':'BORRADO DEL REGISTRO',s:'tick'},m.persona,res.a);
   renderT();renderMS();renderQ();if(document.getElementById('tab-hall')?.classList.contains('on'))renderH();});}
 function editMov(id){const m=S.movs.find(x=>x.id===id);if(!m)return;S.editId=id;
-  goTab('registro',document.querySelector('.nb'));document.getElementById('ff').value=m.fecha;document.getElementById('fp').value=m.persona;document.getElementById('fn').value=m.notas||'';
+  goTab('registro',document.querySelector('.nb'));document.getElementById('ff').value=m.fecha;document.getElementById('fp').value=m.persona;SELP=new Set([m.persona]);document.getElementById('fn').value=m.notas||'';
   const c=document.querySelector('.tc[data-t="'+m.tipo+'"]');if(c)selT(c);drawChips();editBan();window.scrollTo({top:0,behavior:'smooth'});}
 function editBan(){const b=document.getElementById('edban'),m=S.movs.find(x=>x.id===S.editId);if(!b)return;b.classList.toggle('on',!!m);if(m)document.getElementById('edban-t').textContent='✏️ Editando: '+(TL[m.tipo]||m.tipo)+' de '+m.persona+' ('+m.fecha+'). Al registrar se sustituye.';}
 function cancelEdit(){S.editId='';editBan();clearF();}
@@ -986,11 +989,33 @@ function fillFS(){const s=(id,a)=>{const e=document.getElementById(id);if(!e)ret
 let cT='falta';
 let engTm=null;
 function engTap(el){if(el.classList.contains('se'))return;if(el.classList.contains('armed')){clearTimeout(engTm);el.classList.remove('armed');selT(el);return;}el.classList.add('armed');clearTimeout(engTm);engTm=setTimeout(()=>el.classList.remove('armed'),4000);}
-function selT(el){document.querySelector('.tc-eng')?.classList.remove('armed');setTimeout(()=>{const b=document.getElementById('bonos'),inB=b&&b.contains(el);const l=document.getElementById('bonos-sel');if(l)l.textContent=inB?'· '+el.querySelector('.tn').textContent:'';if(inB)b.open=true;},0);document.querySelectorAll('.tc').forEach(c=>{c.classList.remove('sf','sr','sv','se','sy','sc');});cT=el.dataset.t;const m={falta:'sf',recuperacion:'sr',vagueo:'sv',engano:'se',corto:'sy',tarde:'sc',bono_espana:'sr',bono_cita:'sr',bono_aprobado:'sr',descanso:'sc',futbol:'sr'};el.classList.add(m[cT]||'sf');}
+function selT(el){document.querySelector('.tc-eng')?.classList.remove('armed');setTimeout(()=>{const b=document.getElementById('bonos'),inB=b&&b.contains(el);const l=document.getElementById('bonos-sel');if(l)l.textContent=inB?'· '+el.querySelector('.tn').textContent:'';if(inB)b.open=true;},0);document.querySelectorAll('.tc').forEach(c=>{c.classList.remove('sf','sr','sv','se','sy','sc');});cT=el.dataset.t;const m={falta:'sf',recuperacion:'sr',vagueo:'sv',engano:'se',corto:'sy',tarde:'sc',bono_espana:'sr',bono_cita:'sr',bono_aprobado:'sr',descanso:'sc',futbol:'sr',bono_enfermedad:'sc'};el.classList.add(m[cT]||'sf');}
 function initT(){const e=document.querySelector('.tc[data-t="falta"]');if(e)selT(e);}
-function clearF(){setTimeout(drawChips,0);const f=document.getElementById('ff');if(f)f.value=tod();['fp','fn','fpass'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});document.getElementById('ferr').classList.remove('on');initT();}
+function clearF(){SELP=new Set();setTimeout(drawChips,0);const f=document.getElementById('ff');if(f)f.value=tod();['fp','fn','fpass'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});document.getElementById('ferr').classList.remove('on');initT();}
 function showE(m){const e=document.getElementById('ferr');e.innerHTML='<b>Atencion:</b> '+m;e.classList.add('on');}
-function doSave(){document.getElementById('ferr').classList.remove('on');const fecha=document.getElementById('ff').value,persona=document.getElementById('fp').value,admin=ADMIN,notas=document.getElementById('fn').value.trim(),pass=document.getElementById('fpass').value.trim(),tipo=cT;if(!fecha)return showE('Selecciona una fecha.');if(!persona)return showE('Quien es el culpable?');if(!pass)return showE('El Tribunal exige la contrasena.');if(pass!==PWD)return showE('Contrasena incorrecta.');const mes=fecha.slice(0,7);if(isDes(mes))return showE(fmtM(mes)+' es mes de descanso. El Tribunal no admite registros.');const puntos=tipo==='falta'?1:tipo==='recuperacion'?-1:tipo==='vagueo'?1:tipo==='engano'?2:tipo==='corto'?1:tipo==='tarde'?1:tipo==='bono_espana'?-1:tipo==='bono_cita'?-1:0;if(tipo==='bono_aprobado'&&!isAlex(persona))return showE('Ese bono es exclusivo del nene Alex.');if(tipo==='descanso'){const e=descErr(persona,fecha);if(e)return showE(e);}if(tipo==='futbol'&&new Date(fecha+'T12:00:00').getDay()!==1)return showE('El lunes libre por fútbol solo se registra en lunes.');if(tipo==='bono_cita'){const wk=weekMovs(persona,fecha);if(wk.some(x=>x.tipo==='bono_cita'&&x.id!==S.editId))return showE(persona+' ya ha usado el Bono Cita esta semana.');if(wk.some(x=>x.tipo==='descanso'&&x.id!==S.editId))return showE(persona+' ha tenido día de descanso esta semana: no puede usar el Bono Cita.');}if(tipo==='bono_aprobado'&&!notas)return showE('Indica en Notas el informe de notas trimestral (ej. 1er trimestre, todo aprobado).');if(tipo==='bono_aprobado'&&perd(persona,mes))return showE(persona+' ya tiene el Bono Aprobado este mes.');if((tipo==='recuperacion'||tipo==='bono_espana'||tipo==='bono_cita')&&getPP(persona,mes)<=0)return showE(persona+' tiene 0 PP. No hay nada que restar.');achSnap(persona);const mov={id:uid(),fecha,persona,tipo,puntos,notas,admin,mes,creado_en:new Date().toISOString(),synced:false};S.movs.push(mov);ls();sendMov(mov);const was=S.editId;if(was){anulMov(was,true);S.editId='';editBan();}fxAfter=()=>{const b=[...document.querySelectorAll('.nb')].find(x=>x.getAttribute('onclick').includes("'hall'"));goTab('hall',b);window.scrollTo({top:0,behavior:'smooth'});};fxPoint(persona,tipo,puntos,mov,was?'EDITADO':'');achCheck(persona);clearF();renderQ();}
+function valMov(persona,tipo,fecha,notas){const mes=fecha.slice(0,7);
+  if(tipo==='bono_aprobado'&&!isAlex(persona))return'Ese bono es exclusivo del nene Alex.';
+  if(tipo==='descanso'){const e=descErr(persona,fecha);if(e)return e;}
+  if(tipo==='futbol'&&new Date(fecha+'T12:00:00').getDay()!==1)return'El lunes libre por fútbol solo se registra en lunes.';
+  if(tipo==='bono_cita'){const wk=weekMovs(persona,fecha);if(wk.some(x=>x.tipo==='bono_cita'&&x.id!==S.editId))return persona+' ya ha usado el Bono Cita esta semana.';if(wk.some(x=>x.tipo==='descanso'&&x.id!==S.editId))return persona+' ha tenido día de descanso esta semana: no puede usar el Bono Cita.';}
+  if(tipo==='bono_enfermedad'&&!notas)return'Indica en Notas el motivo o justificante (ej. gripe, informe médico).';
+  if(tipo==='bono_aprobado'&&!notas)return'Indica en Notas el informe de notas trimestral (ej. 1er trimestre, todo aprobado).';
+  if(tipo==='bono_aprobado'&&perd(persona,mes))return persona+' ya tiene el Bono Aprobado este mes.';
+  if((tipo==='recuperacion'||tipo==='bono_espana'||tipo==='bono_cita')&&getPP(persona,mes)<=0)return persona+' tiene 0 PP. No hay nada que restar.';
+  return'';}
+function doSave(){document.getElementById('ferr').classList.remove('on');const fecha=document.getElementById('ff').value,admin=ADMIN,notas=document.getElementById('fn').value.trim(),pass=document.getElementById('fpass').value.trim(),tipo=cT;
+  const people=S.editId?[document.getElementById('fp').value].filter(Boolean):[...SELP];
+  if(!fecha)return showE('Selecciona una fecha.');if(!people.length)return showE('¿Quién es el culpable?');if(!pass)return showE('El Tribunal exige la contraseña.');if(pass!==PWD)return showE('Contraseña incorrecta.');
+  const mes=fecha.slice(0,7);if(isDes(mes))return showE(fmtM(mes)+' es mes de descanso. El Tribunal no admite registros.');
+  const puntos=tipo==='falta'?1:tipo==='recuperacion'?-1:tipo==='vagueo'?1:tipo==='engano'?2:tipo==='corto'?1:tipo==='tarde'?1:tipo==='bono_espana'?-1:tipo==='bono_cita'?-1:0;
+  const ok=[],bad=[];people.forEach(pp=>{const e=valMov(pp,tipo,fecha,notas);e?bad.push(e):ok.push(pp);});
+  if(!ok.length)return showE(bad.join(' '));
+  const movs=ok.map(pp=>{achSnap(pp);const mov={id:uid(),fecha,persona:pp,tipo,puntos,notas,admin,mes,creado_en:new Date().toISOString(),synced:false};S.movs.push(mov);return mov;});ls();
+  movs.forEach(m=>sendMov(m));const gid='g'+uid();SENT[gid]=Promise.all(movs.map(m=>SENT[m.id])).then(rs=>rs.every(x=>x==='ok')?'ok':rs.includes('offline')?'offline':'fail');
+  const was=S.editId;if(was){anulMov(was,true);S.editId='';editBan();}
+  fxAfter=()=>{const b=[...document.querySelectorAll('.nb')].find(x=>x.getAttribute('onclick').includes("'hall'"));goTab('hall',b);window.scrollTo({top:0,behavior:'smooth'});};
+  fxPoint(ok.length>2?ok.slice(0,2).join(', ')+' y '+(ok.length-2)+' más':ok.join(' y '),tipo,puntos,{id:gid,fecha,_p:ok[0]},was?'EDITADO':(ok.length>1?ok.length+' REGISTROS':''));
+  ok.forEach(achCheck);if(bad.length)toast('⚠️ No registrado: '+bad.join(' '),false);clearF();renderQ();}
 let _tt;
 function toast(m,ok=true){const t=document.getElementById('toast');t.textContent=m;t.className='on'+(ok?' ok':'');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('on'),3000);}
 function renderQ(){
@@ -1006,7 +1031,7 @@ function renderQ(){
 }
 function getF(){const mes=(document.getElementById('fmes')?.value||'').trim(),per=(document.getElementById('fper')?.value||'').trim(),tip=(document.getElementById('ftip')?.value||'').trim(),adm=(document.getElementById('fadm')?.value||'').trim();return[...S.movs].filter(m=>!HIDDEN_T.has(m.tipo)&&(!mes||m.mes===mes)&&(!per||m.persona.trim()===per)&&(!tip||m.tipo.trim()===tip)&&(!adm||m.admin.trim()===adm)).sort((a,b)=>{const va=a[S.sk]||'',vb=b[S.sk]||'';return va<vb?S.sd:va>vb?-S.sd:0;});}
 function srt(k){S.sd=S.sk===k?-S.sd:-1;S.sk=k;renderT();}
-function renderT(){const mv=getF();document.getElementById('tcnt').textContent=mv.length+' movimiento'+(mv.length!==1?'s':'');const tb=document.getElementById('tbody');if(!tb)return;if(!mv.length){tb.innerHTML='<tr><td colspan="8"><div class="em">Sin movimientos</div></td></tr>';return;}tb.innerHTML=mv.map(m=>{const pp=m.puntos>0?'<span class="pb pos">+'+m.puntos+'</span>':m.puntos<0?'<span class="pb neg">'+m.puntos+'</span>':'<span class="pb z">0</span>';return'<tr><td style="white-space:nowrap">'+m.fecha+'</td><td style="font-weight:700">'+m.persona+'</td><td><span class="chip '+(TC[m.tipo]||'')+'">'+(TL[m.tipo]||m.tipo)+'</span></td><td style="text-align:center">'+pp+'</td><td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mu)" title="'+(m.notas||'')+'">'+(m.notas||'--')+'</td><td style="color:var(--mu)">'+m.admin+'</td><td style="color:var(--mu);white-space:nowrap">'+(m.creado_en?new Date(m.creado_en).toLocaleDateString('es-ES'):'--')+(m.synced?'':' <span title="Pendiente de confirmar">⏳</span>')+'</td><td style="white-space:nowrap">'+(effPts(m)>0?'<button class="tact" title="Carta" onclick="openCard(\''+m.id+'\')">🃏</button>':'')+(EDITABLE.has(m.tipo)?'<button class="tact" title="Editar" onclick="editMov(\''+m.id+'\')">✏️</button>':'')+'<button class="tact" title="Anular" onclick="askDel(\''+m.id+'\')">🗑️</button></td></tr>';}).join('');}
+function renderT(){const mv=getF();document.getElementById('tcnt').textContent=mv.length+' movimiento'+(mv.length!==1?'s':'');const tb=document.getElementById('tbody');if(!tb)return;if(!mv.length){tb.innerHTML='<tr><td colspan="8"><div class="em">Sin movimientos</div></td></tr>';return;}tb.innerHTML=mv.map(m=>{const pp=m.puntos>0?'<span class="pb pos">+'+m.puntos+'</span>':m.puntos<0?'<span class="pb neg">'+m.puntos+'</span>':'<span class="pb z">0</span>';return'<tr><td style="white-space:nowrap">'+m.fecha+'</td><td style="font-weight:700">'+m.persona+'</td><td><span class="chip '+(TC[m.tipo]||'')+'">'+(TL[m.tipo]||m.tipo)+'</span></td><td style="text-align:center">'+pp+'</td><td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mu)" title="'+(m.notas||'')+'">'+(m.notas||'--')+'</td><td style="color:var(--mu)">'+m.admin+'</td><td style="color:var(--mu);white-space:nowrap">'+(m.creado_en?new Date(m.creado_en).toLocaleDateString('es-ES'):'--')+(m.synced?'':' <span title="Pendiente de confirmar">⏳</span>')+'</td><td style="white-space:nowrap">'+(effPts(m)>0||isPosT(m.tipo)?'<button class="tact" title="Carta" onclick="openCard(\''+m.id+'\')">🃏</button>':'')+(EDITABLE.has(m.tipo)?'<button class="tact" title="Editar" onclick="editMov(\''+m.id+'\')">✏️</button>':'')+'<button class="tact" title="Anular" onclick="askDel(\''+m.id+'\')">🗑️</button></td></tr>';}).join('');}
 function renderMS(){const mes=document.getElementById('fmes')?.value||curM(),r=getRes(mes),e=document.getElementById('msum');if(!e)return;const R=resolveM(r);e.innerHTML=(isDes(mes)?DES_BAN:'')+r.map((x,i)=>{const w=inL(R.w,x),perra=w&&R.st!=='desierto',tie=w&&R.st==='desierto';return'<div class="qc'+(perra?' pk':tie?' qc-tie':'')+'"><div class="qrk">#'+(i+1)+'</div><div class="qn">'+(perra?'&#x1F480; ':tie?'&#x26A0;&#xFE0F; ':'')+x.persona+(perra&&R.st==='shared'?TAGS.shared:tie?TAGS.tie:inL(R.saved,x)?TAGS.saved:'')+'</div><div class="qp">'+x.pp+'</div><div class="ql">PP · '+fmtM(mes)+'</div><div class="qs"><span class="qi">'+esc(ppBreakTxt(x.persona,mes,x.pp))+'</span></div></div>';}).join('');}
 function clrF(){['fmes','fper','ftip','fadm'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=id==='fmes'?curM():'';});renderT();renderMS();}
 function expCSV(){const mv=getF();if(!mv.length)return toast('Nada que exportar',false);const rows=mv.map(m=>[m.fecha,m.persona,TL[m.tipo]||m.tipo,m.puntos,'"'+(m.notas||'').replace(/"/g,'""')+'"',m.admin,m.creado_en?new Date(m.creado_en).toLocaleDateString('es-ES'):''].join(','));const b=new Blob(['\ufeffFecha,Persona,Tipo,Puntos,Notas,Admin,Registrado\n'+rows.join('\n')],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tribunal-'+curM()+'.csv';a.click();toast('CSV exportado');}
@@ -1148,7 +1173,8 @@ function fxPoint(per,tipo,pts,mov,label){
   const cfg=tipo==='engano'?{c:'#cc44ff',big:'+2',lv:'COMBO · ENGAÑO AL JURADO',sub:'PERRERÍA AGRAVADA',s:'combo',shake:1}
     :tipo==='bono_aprobado'?{c:'#ffd60a',big:'0 PP',lv:'BONO APROBADO GENERAL',sub:'MES PERDONADO',s:'good'}
     :tipo==='futbol'?{c:'#00e676',big:'⚽',lv:'LUNES LIBRE POR FÚTBOL',sub:'EL DOMINGO SE SUDÓ · 0 PP',s:'good'}
-    :tipo==='descanso'?{c:'#18c8ff',big:'ZZZ',lv:'DÍA DE DESCANSO',sub:(mov&&S.movs.some(m=>m.persona===per&&m.fecha===mov.fecha&&PLUS.has(m.tipo)))?'FALTA DEL DÍA PERDONADA':'DESCANSO GANADO · 0 PP',s:'good'}
+    :tipo==='bono_enfermedad'?{c:'#18c8ff',big:'🤒',lv:'BONO ENFERMEDAD',sub:(mov&&S.movs.some(m=>m.persona===(mov._p||per)&&m.fecha===mov.fecha&&PLUS.has(m.tipo)))?'FALTA DEL DÍA PERDONADA':'QUE TE MEJORES · 0 PP',s:'good'}
+    :tipo==='descanso'?{c:'#18c8ff',big:'ZZZ',lv:'DÍA DE DESCANSO',sub:(mov&&S.movs.some(m=>m.persona===(mov._p||per)&&m.fecha===mov.fecha&&PLUS.has(m.tipo)))?'FALTA DEL DÍA PERDONADA':'DESCANSO GANADO · 0 PP',s:'good'}
     :pts<0?{c:'#00e676',big:'−1',lv:TL[tipo].toUpperCase(),sub:'¡SALVADO!',s:'good'}
     :{c:'#ff2d78',big:'+1',lv:TL[tipo].toUpperCase(),sub:'PUNTO DE PERRA',s:'bad',shake:1};
   if(label)cfg.lv=label+' · '+cfg.lv;fxShow(cfg,per,mov);}
@@ -1225,10 +1251,13 @@ function renderPq(){pqFill();if(!document.getElementById('pq-wheel').innerHTML)p
   document.getElementById('pq-hist').innerHTML=ps.slice(0,12).map(x=>'<div class="pq-h">'+new Date(x.fecha).toLocaleDateString('es-ES',{day:'numeric',month:'short'})+' · '+x.notas.replace(/gana (.+)$/,'gana <b>$1</b>')+'</div>').join('');}
 // ---- Selector visual del faltón ----
 const AVC=['#ff2d78','#00b4ff','#ffd60a','#00e676','#cc44ff','#ff9100','#18c8ff','#ff5c5c'];
-function drawChips(){const box=document.getElementById('fp-chips'),sel=document.getElementById('fp');if(!box||!sel)return;const cur=sel.value,m=curM();
+let SELP=new Set();
+function drawChips(){const box=document.getElementById('fp-chips'),sel=document.getElementById('fp');if(!box||!sel)return;const m=curM();if(S.editId){SELP=new Set(sel.value?[sel.value]:[]);}
   box.innerHTML=S.members.length?S.members.map((p,i)=>{const pp=getPP(p,m),ini=p.trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-    return'<button type="button" class="pchip'+(p===cur?' on':'')+'" onclick="pickP('+i+')"><span class="pav" style="background:'+AVC[i%AVC.length]+'">'+ini+'</span><span class="pnm">'+p+'</span><span class="ppp">'+pp+' PP</span></button>';}).join(''):'<div style="font-size:12px;color:var(--mu)">Cargando miembros…</div>';}
-function pickP(i){const sel=document.getElementById('fp'),p=S.members[i];sel.value=sel.value===p?'':p;drawChips();snd([[660,.04]]);}
+    return'<button type="button" class="pchip'+(SELP.has(p)?' on':'')+'" onclick="pickP('+i+')"><span class="pav" style="background:'+AVC[i%AVC.length]+'">'+ini+'</span><span class="pnm">'+p+'</span><span class="ppp">'+pp+' PP</span></button>';}).join(''):'<div style="font-size:12px;color:var(--mu)">Cargando miembros…</div>';
+  const h=document.getElementById('fp-hint');if(h)h.innerHTML=S.editId?'Editando: una sola persona':(SELP.size?SELP.size+' seleccionado'+(SELP.size>1?'s':'')+' · cada uno recibe su propio registro y su carta':'Puedes marcar a varios a la vez')+(S.editId?'':' · <a onclick="pickAll()">'+(SELP.size===S.members.length?'quitar todos':'todos')+'</a>');}
+function pickP(i){const sel=document.getElementById('fp'),p=S.members[i];if(S.editId){sel.value=p;}else{SELP.has(p)?SELP.delete(p):SELP.add(p);sel.value=[...SELP][0]||'';}drawChips();snd([[660,.04]]);}
+function pickAll(){SELP=SELP.size===S.members.length?new Set():new Set(S.members);document.getElementById('fp').value=[...SELP][0]||'';drawChips();}
 // ---- Estadísticas, rachas, niveles y logros (se calculan de los movimientos; no se guardan) ----
 const isPq=x=>x.tipo==='pique'&&x.admin!=='Arena'; // 'Arena' = piques antiguos sin validar
 const PLUS=new Set(['falta','vagueo','corto','tarde','engano']);
@@ -1262,8 +1291,8 @@ const ACH=[
  ['v1','&#x1F607;','Superviviente','Acabar un evento especial sin PP',s=>s.evs>=1],['v3','&#x1F6E1;&#xFE0F;','Inquebrantable','Sobrevivir a 3 eventos',s=>s.evs>=3],['v9','&#x1F480;','Perra de evento','Perder un evento especial',s=>s.evl>=1]];
 const medals=st=>ACH.filter(a=>a[4](st)).map(a=>a[0]);
 let achBefore=null;
-function achSnap(p){achBefore=new Set(medals(stats(p)));}
-function achCheck(p){if(!achBefore)return;const now=medals(stats(p)).filter(x=>!achBefore.has(x));achBefore=null;
+function achSnap(p){if(!achBefore)achBefore={};achBefore[p]=new Set(medals(stats(p)));}
+function achCheck(p){if(!achBefore||!achBefore[p])return;const bf=achBefore[p];delete achBefore[p];const now=medals(stats(p)).filter(x=>!bf.has(x));
   now.forEach(id=>{const a=ACH.find(x=>x[0]===id);fxQ.push(()=>{fxShow({c:'#ffd60a',big:'',lv:'🏅 LOGRO DESBLOQUEADO',sub:a[2].toUpperCase()+' · '+a[3],s:'ko'},p,null);document.getElementById('fx-big').innerHTML=a[1];});});}
 const ACHP={r2:['best',2],r4:['best',4],r8:['best',8],m1:['clean',1],m3:['clean',3],s3:['sabs',3],s10:['sabs',10],p1:['perras',1],p3:['perras',3],t3:['tardeMes',3],e1:['engano',1],g3:['piq',3],g10:['piq',10],b1:['espana',1],b2:['cita',3],b3:['aprob',1],h1:['hon',1],x1:['exm',1],x2:['exr',25],v1:['evs',1],v3:['evs',3],v9:['evl',1]};
 // ---- Perfil: vista principal + pantallas de detalle con "volver" (también con el botón atrás del móvil) ----
@@ -1349,7 +1378,7 @@ async function instApp(){if(instEvt){instEvt.prompt();await instEvt.userChoice.c
   document.getElementById('inst-modal').style.display='flex';}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 // ---- Auto-actualización: si hay versión nueva publicada, recarga saltándose la caché ----
-const APP_V='20261205084836';
+const APP_V='20261219225010';
 async function checkV(){if(location.protocol!=='https:')return;try{const r=await fetch('version.json?_='+Date.now(),{cache:'no-store'});const j=await r.json();
   if(j.v&&j.v!==APP_V){const k='th_upd_'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');toast('🔄 Nueva versión, actualizando…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v),800);}}catch(e){}}
 checkV();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkV();});
@@ -1435,26 +1464,68 @@ const KSTY=[
  {k:'ccoo',n:'Estilo CCOO',since:'2026-01-01',f:"'Bebas Neue',sans-serif",ic:['&#x270A;','&#x1F4E3;','&#x1F6A9;','&#x1F4CB;'],acc:['&#x1F9E2;','&#x1F4CB;'],pal:[{fr:'linear-gradient(135deg,#c8102e,#3a0610)',bg:'#fff8f6',art:'repeating-linear-gradient(-45deg,#ffdcd6 0 22px,#ffc2b8 22px 44px)',ink:'#2a0606',acc:'#c8102e',acc2:'#3a0610',mut:'#9a5a55'}],
   fl:['Comisiones Obreras del Hierro: comisión de faltas permanente.','Ha negociado un convenio con el sofá.','Asamblea a las 21:00. Al gym, ni a las 21:30.','Piquete informativo... para no ir.']}
 ];
+const KSTY_NEW=[
+ {k:'zander',n:'Zandergym · El Gimnasio de las Goteras',since:'2026-12-20',f:"'Special Elite',monospace",ic:['&#x1F4A7;','&#x1FAA3;','&#x2614;','&#x1F4A7;'],acc:['&#x2602;&#xFE0F;','&#x1FAA3;'],pal:[{fr:'linear-gradient(135deg,#4a6378,#1c2a36)',bg:'#e6edf2',art:'repeating-linear-gradient(180deg,#b8c9d6 0 6px,#a6bac9 6px 40px)',ink:'#1c2a36',acc:'#2f6690',acc2:'#16425b',mut:'#6a7f90'}],
+  fl:['Llueve más dentro del Zandergym que fuera.','Faltó porque olvidó el paraguas para la sala de pesas.','Las goteras entrenan con más constancia que él.','En el Zandergym el cardio es esquivar cubos.']},
+ {k:'solito',n:'El Abuelo Solito',since:'2026-12-20',f:"'Playfair Display',serif",ic:['&#x1F474;','&#x1F4A6;','&#x1F339;','&#x1F609;'],acc:['&#x1F3A9;','&#x1F339;'],pal:[{fr:'linear-gradient(135deg,#d17a9e,#6a2c4a)',bg:'#fff5f8',art:'radial-gradient(circle,#ffd9e6,#f4a6c1)',ink:'#3a1426',acc:'#b0306a',acc2:'#7a1f48',mut:'#9a6a80'}],
+  fl:['«¿Te han dejado solito?» Y sí: se quedó solito… pero en casa.','El abuelo preguntó por él en la máquina de remo. Nadie respondió.','El abuelo le guardó la banca. Él no vino.','Sin él, el abuelo tuvo que buscar otra compañía.']},
+ {k:'gemelos',n:'El Club de los Gemelos',since:'2026-12-20',f:"'Bungee',sans-serif",ic:['&#x1F46F;','&#x1F501;','&#x1F4F8;','&#x1F3CB;&#xFE0F;'],acc:['&#x1F9E2;','&#x1F576;&#xFE0F;'],pal:[{fr:'linear-gradient(135deg,#ff9f1c,#cb5a00)',bg:'#fff8ee',art:'linear-gradient(90deg,#ffd29a 50%,#ffc070 50%)',ink:'#3a2000',acc:'#e07a00',acc2:'#9a4a00',mut:'#9a7a58'}],
+  fl:['Vienen todos los días y siguen exactamente igual. Él ni eso.','Socio honorífico del Club de los Gemelos: mucha presencia, cero progreso.','Mismo ejercicio, misma camiseta, mismo resultado desde hace años.','El club le ofrece carnet: cumple el requisito de no mejorar.']},
+ {k:'aguacate',n:'Los Aguacatitos de Juan',since:'2026-12-20',f:"'Righteous',sans-serif",ic:['&#x1F951;','&#x1F333;','&#x1F9FA;','&#x1F951;'],acc:['&#x1F951;','&#x1F9FA;'],pal:[{fr:'linear-gradient(135deg,#568203,#2e4600)',bg:'#f6fbe9',art:'radial-gradient(circle at 50% 60%,#c5e384,#7fa832)',ink:'#1f2e00',acc:'#4b7a00',acc2:'#7a4a12',mut:'#6f8a4a'}],
+  fl:['Juan tenía aguacates para ti. Ya no.','Por faltar, Juan te tira los aguacates a la cabeza. Maduros.','Sin gimnasio no hay aguacatitos. Norma de la casa.','Juan reparte aguacates a los que entrenan. A ti te toca el hueso.','Guacamole cancelado por perrería.']},
+ {k:'juan2',n:'Sobremesa en Casa de Juan',since:'2026-12-20',f:"'Pacifico',cursive",ic:['&#x1F377;','&#x1F958;','&#x1F0CF;','&#x1F943;'],acc:['&#x1F377;','&#x1F943;'],pal:[{fr:'linear-gradient(135deg,#7a1f2b,#2e0a10)',bg:'#fff7ef',art:'repeating-conic-gradient(#7a1f2b 0 25%,#fff7ef 0 50%) 0 0/56px 56px',ink:'#3a1010',acc:'#9a2a3a',acc2:'#6a3a10',mut:'#8a6a5a'}],
+  fl:['Juan dijo «uno más y nos vamos». Eran las dos de la mañana.','Llegó a cenar a las 21:00 y salió con el gimnasio cerrado.','En casa de Juan no se cuentan calorías: se cuentan botellas.','El postre de Juan pudo más que su fuerza de voluntad.']},
+ {k:'arroz',n:'Estilo Arroz y Pollo',since:'2026-12-20',f:"'Bebas Neue',sans-serif",ic:['&#x1F35A;','&#x1F357;','&#x1F966;','&#x23F2;&#xFE0F;'],acc:['&#x1F357;','&#x1F944;'],pal:[{fr:'linear-gradient(135deg,#f4d35e,#c08a00)',bg:'#fffdf4',art:'radial-gradient(circle,#fff,#f3ead0)',ink:'#2a2200',acc:'#d08c00',acc2:'#4a7a2a',mut:'#8a7a50'}],
+  fl:['Tupper de arroz y pollo preparado. Entreno, no.','Come como culturista, entrena como jubilado.','Seis tuppers en la nevera y cero sentadillas.','El pollo hervido es lo único que se ha esforzado hoy.']},
+ {k:'padel',n:'Estilo Pádel',since:'2026-12-20',f:"'Bungee',sans-serif",ic:['&#x1F3BE;','&#x1F9E2;','&#x1F576;&#xFE0F;','&#x1F964;'],acc:['&#x1F9E2;','&#x1F576;&#xFE0F;'],pal:[{fr:'linear-gradient(135deg,#00a6a6,#004e64)',bg:'#f0fbfb',art:'linear-gradient(180deg,#2a9df4 0 48%,#fff 48% 52%,#2a9df4 52%)',ink:'#00303a',acc:'#00848a',acc2:'#e0a100',mut:'#5a8a8f'}],
+  fl:['Cambió las pesas por la pala. Y la pala por la cerveza.','Más tiempo eligiendo conjunto que jugando.','Dramatiza cada punto como una final de Roland Garros.','Gritó «¡vamos!» tras un globo. Del gimnasio, ni rastro.']},
+ {k:'patuleco',n:'Estilo Patuleco',since:'2026-12-20',f:"'Permanent Marker',cursive",ic:['&#x1F9B6;','&#x1FA79;','&#x1F9CA;','&#x1F9AF;'],acc:['&#x1FA79;','&#x1F9CA;'],pal:[{fr:'linear-gradient(135deg,#8ecae6,#219ebc)',bg:'#f2fbff',art:'radial-gradient(circle,#ffffff,#cfeaf7)',ink:'#023047',acc:'#219ebc',acc2:'#fb8500',mut:'#5a8aa0'}],
+  fl:['Lesión de pie, excusa de cuerpo entero.','Cojea hacia el sofá con una agilidad sorprendente.','Le duele el pie; los brazos, por lo visto, también.','Con muleta llega al bar. Al gimnasio, no.']},
+ {k:'huevon',n:'Estilo Huevón',since:'2026-12-20',f:"'Pacifico',cursive",ic:['&#x1F95A;','&#x1F6CB;&#xFE0F;','&#x1F40C;','&#x1F634;'],acc:['&#x1F95A;','&#x1F4A4;'],pal:[{fr:'linear-gradient(135deg,#f6e7b0,#c9a227)',bg:'#fffdf2',art:'radial-gradient(circle,#fffbe6,#f3e3a6)',ink:'#3a2e00',acc:'#b08a00',acc2:'#6a5a20',mut:'#8a7a4a'}],
+  fl:['Huevón certificado: si fuera más vago, no respiraría.','Ha activado el modo ahorro de energía permanente.','Más lento que el wifi del vestuario.','Su mayor esfuerzo del día: abrir la app para excusarse.']},
+ {k:'chocorum',n:'Chocolatito Rumano',since:'2026-12-20',f:"'Cinzel',serif",ic:['&#x1F36B;','&#x1F1F7;&#x1F1F4;','&#x1F9DB;','&#x1F3F0;'],acc:['&#x1F36B;','&#x1F9DB;'],pal:[{fr:'linear-gradient(90deg,#002b7f 0 33%,#fcd116 33% 66%,#ce1126 66%)',bg:'#fbf3ea',art:'radial-gradient(circle,#c08a5a,#5a3416)',ink:'#2a160a',acc:'#6b3a17',acc2:'#ce1126',mut:'#8a6a50'}],
+  fl:['Se fue a Transilvania a por chocolate y volvió sin abdominales.','Ni Drácula duerme tantas horas como él.','Chocolatito por fuera, cero hierro por dentro.','Cambió la sentadilla por una tableta. De chocolate.']}];
+KSTY.push(...KSTY_NEW);
+// ---- Cartas de gloria: sábados, bonos, descansos, fútbol y enfermedad generan una carta positiva
+const isPosT=t=>t==='recuperacion'||String(t).startsWith('bono_')||t==='descanso'||t==='futbol';
+const KPOS={recuperacion:{n:'Héroe del Sábado',ic:['&#x1F4C5;','&#x1F4AA;','&#x2B50;','&#x1F3C6;'],fr:'linear-gradient(135deg,#ffd700,#b8860b)',art:'radial-gradient(circle,#fff6c2,#ffd24a)',acc:'#b8860b',
+   fl:['Fue en sábado mientras los demás dormían. Leyenda.','El sábado salvador tiene nuevo santo patrón.','Ha limpiado su expediente a base de sudor.']},
+ bono_espana:{n:'Salvador de España',ic:['&#x1F1EA;&#x1F1F8;','&#x1F4E3;','&#x1F3DB;&#xFE0F;','&#x2B50;'],fr:'linear-gradient(180deg,#aa151b 0 25%,#f1bf00 25% 75%,#aa151b 75%)',art:'radial-gradient(circle,#fff3b0,#f1bf00)',acc:'#aa151b',
+   fl:['Faltó al gimnasio para salvar la patria. El Tribunal lo entiende.','Un acto de partido bien merece un punto menos.','Hoy la patria le debe una.']},
+ bono_cita:{n:'Casanova del Hierro',ic:['&#x1F498;','&#x1F339;','&#x1F377;','&#x2728;'],fr:'linear-gradient(135deg,#ff6fa5,#c2185b)',art:'radial-gradient(circle,#ffe0ec,#ff9ac1)',acc:'#c2185b',
+   fl:['Cambió las pesas por una cita. El Tribunal aplaude.','El corazón también es un músculo.','Hoy no fue al gym, pero ligó. Prioridades.']},
+ bono_aprobado:{n:'Empollón Aprobado',ic:['&#x1F393;','&#x1F4DA;','&#x270F;&#xFE0F;','&#x2B50;'],fr:'linear-gradient(135deg,#3a86ff,#1d3557)',art:'radial-gradient(circle,#e6f0ff,#a8c7ff)',acc:'#1d4ed8',
+   fl:['Todo aprobado: el mes entero queda perdonado.','El cerebro también se entrena. Y él lo ha demostrado.','Matrícula de honor en el arte de librarse.']},
+ bono_enfermedad:{n:'Baja Justificada',ic:['&#x1F912;','&#x1F48A;','&#x1FA7A;','&#x1F375;'],fr:'linear-gradient(135deg,#7fd1c7,#2a8f86)',art:'radial-gradient(circle,#effffc,#bfeee8)',acc:'#1f7a72',
+   fl:['El Tribunal le desea una pronta recuperación. Y luego, al gimnasio.','Baja justificada: hoy toca caldito y manta.','Ni el hierro puede con un virus. Que se mejore.']},
+ descanso:{n:'Descanso del Guerrero',ic:['&#x1F634;','&#x1F319;','&#x1F4A4;','&#x2B50;'],fr:'linear-gradient(135deg,#6a5acd,#1e1a4a)',art:'radial-gradient(circle at 70% 30%,#fff7c2 0 8%,transparent 9%),radial-gradient(circle,#3b3480,#141034)',acc:'#6a5acd',
+   fl:['Dos días de hierro le dan derecho a soñar. Merecido.','El descanso también es entrenamiento (cuando te lo ganas).','Las agujetas firman este descanso.']},
+ futbol:{n:'Lunes Futbolero',ic:['&#x26BD;','&#x1F945;','&#x1F3DF;&#xFE0F;','&#x1F45F;'],fr:'linear-gradient(135deg,#2ecc71,#145a32)',art:'repeating-linear-gradient(90deg,#3fae5a 0 40px,#38a052 40px 80px)',acc:'#1e8449',
+   fl:['El domingo se dejó las piernas en el campo. El lunes es suyo.','Golazo el domingo, descanso el lunes. Justicia poética.','El fútbol del domingo cuenta. El Tribunal es justo.']}};
+const KQ_POS=['Orgullo del Tribunal','Hoy no eres perra','Perro bueno, perro bonito','Redención conseguida','El hierro te sonríe','Sudor de campeón','Leyenda del sábado','El sofá llora tu ausencia','Disciplina de acero','Ejemplo a seguir (por una vez)','Bestia en modo ON','Hoy brillas. Mañana ya veremos'];
 const KQ=['Representas la vergüenza','Rojo rojez','Vago más que vago','Ni está ni se le espera','Vergüenza ajena certificada','Perra con denominación de origen','Campeón del «mañana voy»','Faltón de manual','Te mueves menos que un bolardo','Pereza nivel leyenda','El hierro te echa de menos','Tu mancuerna llora en silencio','Rey de la pachorra','Sofá-dependiente','Excusa premium','Hoy no. Mañana tampoco','Sudas menos que un pez','Perrería de autor','Vago profesional','Más quieto que una estatua','Experto en desaparecer','La vergüenza tiene tu cara','Récord de inmovilidad','Orgullo perruno','El sofá te quiere más que tú al gym'];
 const KDOGS=['&#x1F415;','&#x1F436;','&#x1F429;','&#x1F9AE;','&#x1F415;&#x200D;&#x1F9BA;'];
 const KPETS=['Toby','Lola','Rocky','Coco','Bimba','Thor','Kira','Chispa','Simba','Luna','Boby','Nala','Pancho','Trufa','Rufo','Canela','Duque','Perla','Tango','Churro','Kiko','Moka','Brutus','Pelusa','Zeus','Tobías','Peseta','Manolo','Fito','Chusky'];
 const KRAR=[[60,'COMÚN','#6b6b6b'],[85,'RARA','#1e6fd9'],[97,'ÉPICA','#8a2be2'],[100,'LEGENDARIA','linear-gradient(90deg,#b8860b,#ffd700,#b8860b)']];
-function cardData(m){const H=k=>hstr('card|'+k+'|'+m.id);const el=KSTY.filter(x=>x.since<=(m.fecha||'9999'));const pool=el.length?el:KSTY;
+function cardData(m){const H=k=>hstr('card|'+k+'|'+m.id);
+  if(isPosT(m.tipo)){const P=KPOS[m.tipo]||KPOS.recuperacion,rv=H('rar')%100,rar=KRAR.find(x=>rv<x[0]);const pal={fr:P.fr,bg:'#fffdf5',art:P.art,ink:'#1a1a10',acc:P.acc,acc2:'#2e7d32',mut:'#7a7a60'};
+    return{m,pos:true,sty:{k:'pos_'+m.tipo,n:P.n,f:"'Righteous',sans-serif",ic:P.ic,acc:['&#x1F451;','&#x1F3C5;','&#x2728;']},pal,rar,leg:rar[1]==='LEGENDARIA',dog:KDOGS[H('dog')%KDOGS.length],acc:['&#x1F451;','&#x1F3C5;','&#x2728;','&#x1F947;'][H('acc')%4],pet:KPETS[H('pet')%KPETS.length],q:KQ_POS[H('q')%KQ_POS.length],fl:P.fl[H('fl')%P.fl.length],st:['Disciplina','Sudor','Voluntad','Hierro'].map((n,i)=>[n,55+H('s'+i)%45]),serial:'TG-'+H('ser').toString(16).toUpperCase().padStart(8,'0').slice(0,6),acx:20+H('ax')%50,acy:10+H('ay')%30};}const el=KSTY.filter(x=>x.since<=(m.fecha||'9999'));const pool=el.length?el:KSTY;
   const sty=pool[H('sty')%pool.length],pal=sty.pal[H('pal')%sty.pal.length],rv=H('rar')%100,rar=KRAR.find(x=>rv<x[0]);
   const st=['Pereza','Excusas','Sofá','Anti-hierro'].map((n,i)=>[n,40+H('s'+i)%60]);
   return{m,sty,pal,rar,leg:rar[1]==='LEGENDARIA',dog:KDOGS[H('dog')%KDOGS.length],acc:sty.acc[H('acc')%sty.acc.length],pet:KPETS[H('pet')%KPETS.length],q:KQ[H('q')%KQ.length],fl:sty.fl[H('fl')%sty.fl.length],st,serial:'TH-'+H('ser').toString(16).toUpperCase().padStart(8,'0').slice(0,6),acx:20+H('ax')%50,acy:10+H('ay')%30};}
+function ppBadge(m){const v=effPts(m);if(m.tipo==='bono_aprobado')return'MES PERDONADO';if(m.tipo==='descanso'||m.tipo==='bono_enfermedad'||m.tipo==='futbol')return v===0&&m.tipo!=='futbol'?'FALTA FUERA':'LIBRE';return(v>0?'+':v<0?'−':'')+Math.abs(v)+' PP';}
 function cardHTML(m){const d=cardData(m),p=d.pal,v='--kfr:'+p.fr+';--kbg:'+p.bg+';--kart:'+p.art+';--kink:'+p.ink+';--kacc:'+p.acc+';--kacc2:'+p.acc2+';--kmut:'+p.mut+';--kf:'+d.sty.f+';--kpat:none';
   const dec=d.sty.ic.map((e,i)=>'<span class="kc-dec" style="'+['top:18px;left:18px','top:18px;right:150px','bottom:16px;right:18px','top:150px;left:24px'][i]+'">'+e+'</span>').join('');
   return'<div class="kc'+(d.leg?' leg':'')+'" style="'+v+'"><div class="kc-in">'
     +'<div class="kc-hd"><div class="kc-st">'+d.sty.n+'</div><div class="kc-rar" style="background:'+d.rar[2]+'">'+d.rar[1]+'</div></div>'
-    +'<div class="kc-art">'+dec+'<div class="kc-dog">'+d.dog+'</div><div class="kc-acc" style="left:calc(50% + '+d.acx+'px);top:'+d.acy+'px">'+d.acc+'</div><div class="kc-pp">+'+m.puntos+' PP</div><div class="kc-pet">MASCOTA: '+d.pet.toUpperCase()+'</div></div>'
+    +'<div class="kc-art">'+dec+'<div class="kc-dog">'+d.dog+'</div><div class="kc-acc" style="left:calc(50% + '+d.acx+'px);top:'+d.acy+'px">'+d.acc+'</div><div class="kc-pp" style="'+(d.pos?'background:#00c853':'')+'">'+ppBadge(m)+'</div><div class="kc-pet">MASCOTA: '+d.pet.toUpperCase()+'</div></div>'
     +'<div class="kc-nm">'+esc(m.persona)+'</div><div class="kc-q">«'+d.q+'»</div>'
     +'<div class="kc-mt">'+(TE[m.tipo]||'')+' '+(TL[m.tipo]||m.tipo).replace(/\s*\(.*\)/,'').toUpperCase()+' · '+fDay(m.fecha).toUpperCase()+'</div>'
     +'<div class="kc-sts">'+d.st.map(([n,x])=>'<div class="kc-s">'+n+'<b>'+x+'</b><i><u style="width:'+x+'%"></u></i></div>').join('')+'</div>'
     +'<div class="kc-fl">'+d.fl+(m.notas?'<br><span style="font-style:normal;font-size:17px;opacity:.75">Excusa registrada: «'+esc(m.notas.slice(0,90))+'»</span>':'')+'</div>'
-    +'<div class="kc-cert"><div>'+'★'.repeat(KRAR.indexOf(d.rar)+1)+'<span style="opacity:.25;border:none;padding:0;font-size:30px;letter-spacing:6px;color:inherit">'+'★'.repeat(3-KRAR.indexOf(d.rar))+'</span></div><span>CERTIFICADO OFICIAL DE PUNTO DE PERRA</span></div>'
+    +'<div class="kc-cert"><div>'+'★'.repeat(KRAR.indexOf(d.rar)+1)+'<span style="opacity:.25;border:none;padding:0;font-size:30px;letter-spacing:6px;color:inherit">'+'★'.repeat(3-KRAR.indexOf(d.rar))+'</span></div><span>'+(d.pos?'CERTIFICADO OFICIAL DE REDENCIÓN':'CERTIFICADO OFICIAL DE PUNTO DE PERRA')+'</span></div>'
     +'<div class="kc-ft"><span>'+d.serial+'</span><span>🐕 TRIBUNAL DEL HIERRO</span></div></div></div>';}
-const cardsOf=p=>S.movs.filter(x=>effPts(x)>0&&(!p||x.persona===p)).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))||String(b.creado_en).localeCompare(String(a.creado_en)));
+const cardsOf=p=>S.movs.filter(x=>(effPts(x)>0||isPosT(x.tipo))&&(!p||x.persona===p)).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))||String(b.creado_en).localeCompare(String(a.creado_en)));
 let CV={list:[],i:0};
 function openCard(id,p){const m=S.movs.find(x=>x.id===id);if(!m)return;CV.list=cardsOf(p||null);if(!p)CV.list=cardsOf(m.persona);CV.i=Math.max(0,CV.list.findIndex(x=>x.id===id));
   document.getElementById('cardv').classList.add('on');cardDraw();snd([[784,.05],[1047,.12]]);}
@@ -1471,9 +1542,9 @@ window.addEventListener('resize',()=>{if(document.getElementById('cardv')?.class
   document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)cardStep(dx<0?1:-1);},{passive:true});})();
 async function cardCanvas(){const m=CV.list[CV.i],box=document.getElementById('kshot');box.innerHTML=cardHTML(m);const el=box.querySelector('.kc');el.classList.remove('leg');el.style.boxShadow='none';
   try{return await html2canvas(el,{scale:1.5,width:720,height:1008,backgroundColor:null,useCORS:true,onclone:doc=>{doc.getElementById('kshot').style.left='0';}});}finally{box.innerHTML='';}}
-async function shareCard(){const m=CV.list[CV.i];if(!m)return;toast('Generando carta...');try{const c=await cardCanvas(),d=cardData(m);await shareCanvas(c,'carta-'+d.serial+'.png','🃏 Carta de Perra '+d.serial+' · '+m.persona+' · «'+d.q+'»');}catch(e){console.error(e);toast('Error al generar',false);}}
+async function shareCard(){const m=CV.list[CV.i];if(!m)return;toast('Generando carta...');try{const c=await cardCanvas(),d=cardData(m);await shareCanvas(c,'carta-'+d.serial+'.png',(d.pos?'🌟 Carta de Gloria ':'🃏 Carta de Perra ')+d.serial+' · '+m.persona+' · «'+d.q+'»');}catch(e){console.error(e);toast('Error al generar',false);}}
 async function dlCard(){const m=CV.list[CV.i];if(!m)return;try{const c=await cardCanvas(),a=document.createElement('a');a.download='carta-'+cardData(m).serial+'.png';a.href=c.toDataURL('image/png');a.click();toast('Descargada');}catch(e){toast('Error',false);}}
-function cardStrip(p){const l=cardsOf(p);return'<div class="pf-h">&#x1F0CF; Colección de cartas · '+l.length+'</div>'+(l.length?'<div class="cstrip">'+l.map(m=>'<div class="cmini" onclick="openCard(\''+m.id+'\','+qn(p)+')">'+cardHTML(m)+'</div>').join('')+'</div>':'<div class="pf-xpt">Sin cartas. Cada punto de perra genera una.</div>');}
+function cardStrip(p){const l=cardsOf(p);return'<div class="pf-h">&#x1F0CF; Colección de cartas · '+l.length+'</div>'+(l.length?'<div class="cstrip">'+l.map(m=>'<div class="cmini" onclick="openCard(\''+m.id+'\','+qn(p)+')">'+cardHTML(m)+'</div>').join('')+'</div>':'<div class="pf-xpt">Sin cartas. Cada punto de perra y cada bono genera una.</div>');}
 // ---- Máquina de recuerdos: rescata al azar algo del pasado (puntos con su carta, diplomas, piques, premios, sábados y bonos) ----
 const MSYM=['&#x1F9F1;','&#x1F415;','&#x1F480;','&#x1F3CB;&#xFE0F;','&#x1F339;','&#x1F36B;','&#x2B50;','&#x1F0CF;','&#x1F94A;','&#x1F3C6;','&#x1F4C5;','&#x1F3C5;'];
 let memLast='',memBusy=false;
@@ -1481,8 +1552,8 @@ function agoTxt(f){const d=Math.round((new Date(tod()+'T12:00:00')-new Date(f+'T
 function memPool(){const t=tod(),out=[],rv=revIds();
   S.movs.filter(x=>x.fecha&&x.fecha<=t).forEach(x=>{
     if(effPts(x)>0)out.push({k:'card:'+x.id,sym:'&#x1F0CF;',f:x.fecha,vis:cardHTML(x),tit:x.persona+' sumó un punto de perra',txt:(TL[x.tipo]||x.tipo).replace(/\s*\(.*\)/,'')+(x.notas?' · «'+esc(x.notas.slice(0,60))+'»':'')+' · carta '+cardData(x).sty.n+' ('+cardData(x).rar[1].toLowerCase()+')',btn:['Ver carta',"openCard('"+x.id+"')"]});
-    else if(x.tipo==='recuperacion')out.push({k:'s:'+x.id,sym:'&#x1F4C5;',f:x.fecha,vis:'&#x1F4C5;',tit:x.persona+' se salvó un sábado',txt:'Fue al gimnasio en sábado y se quitó un punto de encima. Héroe.'});
-    else if(x.tipo.startsWith('bono_')||x.tipo==='descanso'||x.tipo==='futbol')out.push({k:'b:'+x.id,sym:TE[x.tipo]||'&#x1F39F;',f:x.fecha,vis:TE[x.tipo]||'&#x1F39F;',tit:x.persona+' usó: '+(TL[x.tipo]||x.tipo),txt:x.notas?'«'+esc(x.notas.slice(0,80))+'»':'Quedó registrado para la posteridad.'});
+    else if(x.tipo==='recuperacion')out.push({k:'s:'+x.id,sym:'&#x1F4C5;',f:x.fecha,vis:cardHTML(x),tit:x.persona+' se salvó un sábado',txt:'Fue al gimnasio en sábado y se quitó un punto de encima. Héroe.',btn:['Ver carta',"openCard('"+x.id+"')"]});
+    else if(x.tipo.startsWith('bono_')||x.tipo==='descanso'||x.tipo==='futbol')out.push({k:'b:'+x.id,btn:['Ver carta',"openCard('"+x.id+"')"],sym:TE[x.tipo]||'&#x1F39F;',f:x.fecha,vis:cardHTML(x),tit:x.persona+' usó: '+(TL[x.tipo]||x.tipo),txt:x.notas?'«'+esc(x.notas.slice(0,80))+'»':'Quedó registrado para la posteridad.'});
     else if(isPq(x)){const [vs,reto,res]=(x.notas||'').split(' · ');out.push({k:'p:'+x.id,sym:'&#x1F94A;',f:x.fecha,vis:'&#x1F94A;',tit:x.persona==='Empate'?'Empate en la arena: '+esc(vs||''):x.persona+' ganó un pique',txt:esc(vs||'')+' · '+esc(reto||'')});}
     else if(isHon(x)&&!rv.has(x.id)){const H=HON[honKey(x)];out.push({k:'h:'+x.id,sym:'&#x1F3C5;',f:x.fecha,vis:H.e,tit:x.persona+' recibió «'+H.n+'»',txt:'«'+esc(x.notas)+'»',btn:['Ver diploma',"viewHon('"+x.id+"')"]});}});
   evDone().forEach(e=>{const st=evStand(e),R=st.R;if(R.st==='single'||R.st==='shared')out.push({k:'e:'+e.id,sym:EVK[e.k].e,f:e.fin,vis:EVK[e.k].e,tit:R.w.map(x=>x.persona).join(' y ')+(R.w.length>1?' fueron las perras':' fue la perra')+' de «'+e.n+'»',txt:R.w[0].pp+' PP en '+EVK[e.k].n.toLowerCase()+(st.surv.length?' · Sobrevivieron: '+esc(st.surv.join(', ')):''),btn:['Ver diploma',"viewEvDip('"+e.id+"')"]});});
