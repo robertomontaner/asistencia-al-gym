@@ -396,6 +396,11 @@ tbody tr:last-child td{border-bottom:none}tbody tr:hover td{background:var(--s2)
 .wr-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:70px 28px 90px;box-sizing:border-box;animation:memin .5s}.wr-k{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:4px;opacity:.8;text-transform:uppercase}.wr-big{font-family:'Righteous',sans-serif;font-size:clamp(44px,15vw,84px);line-height:1;margin:12px 0}.wr-t{font-family:'Righteous',sans-serif;font-size:clamp(24px,7vw,36px);line-height:1.15;margin:8px 0}.wr-p{font-size:16px;opacity:.9;line-height:1.5}
 .wr-list{margin-top:14px;display:flex;flex-direction:column;gap:6px}.wr-list div{background:rgba(0,0,0,.25);border-radius:10px;padding:8px 12px;font-size:15px;display:flex;justify-content:space-between;gap:10px}
 .wr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.wr-chips button{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.4);color:#fff;border-radius:22px;padding:10px 16px;font-size:15px;font-weight:800;cursor:pointer}
+.pq-bet{display:flex;gap:12px;align-items:center;margin:14px 0 0;padding:12px 14px;border:2px dashed var(--border2);border-radius:12px;cursor:pointer;background:var(--s1)}
+.pq-bet b{display:block;font-size:14px}.pq-bet small{display:block;font-size:11px;color:var(--mu);margin-top:2px;line-height:1.35}
+.pq-bet .sw{flex:0 0 44px;height:24px;border-radius:12px;background:var(--border2);position:relative;transition:background .2s}.pq-bet .sw i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
+.pq-bet.on{border-style:solid;border-color:#ffd60a;background:#1f1a00}.pq-bet.on .sw{background:#ffd60a}.pq-bet.on .sw i{left:23px}
+.vs-bet{font-family:'Press Start 2P',monospace;font-size:11px;color:#ffd60a;background:rgba(0,0,0,.6);padding:8px 12px;border-radius:6px;animation:fxup .4s 1s both,blink 1s 1.4s steps(2) infinite}.vs-bet:empty{display:none}
 .foot{text-align:center;padding:28px 16px 36px;color:var(--mu);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;border-top:1px solid var(--border);margin-top:40px}
 .foot button{margin-top:10px;background:none;border:1px solid var(--border2);color:var(--t2);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;padding:6px 16px;border-radius:20px;cursor:pointer}
 .foot button:hover{border-color:#e30613;color:#ff4d5a}
@@ -572,6 +577,7 @@ tbody tr:last-child td{border-bottom:none}tbody tr:hover td{background:var(--s2)
     <div class="pq-p p2"><div class="pq-lbl">PLAYER 2</div><div class="pq-slot" id="pq-n2"><span>???</span></div><select id="pq-s2" onchange="pqPick(2,this.value)"><option value="">elegir…</option></select></div>
   </div>
   <div style="text-align:center;margin:10px 0 4px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn bg" onclick="pqRandom()">&#x1F3B0; Sortear rivales</button><button class="btn bg" onclick="pqCfg('p')">&#x2699;&#xFE0F; Participantes <span id="pq-cnt-p" class="pq-cnt"></span></button></div>
+  <div class="pq-bet" id="pq-bet" onclick="pqBetTog()"><span class="sw"><i></i></span><div><b>&#x1F4B0; Apostar 1 punto de perra</b><small>Si se apuesta, el ganador le pasa 1 PP suyo del mes al perdedor (si tiene). Se valida con PIN.</small></div></div>
   <div class="st" style="margin-top:24px"><span>&#x1F3A1;</span> 2 · Gira la ruleta del reto</div>
   <div class="pq-wheel-wrap"><div class="pq-pointer">&#x25BC;</div><svg id="pq-wheel" viewBox="-110 -110 220 220"></svg><button class="pq-spin" id="pq-spin" onclick="pqSpin()">GIRAR</button></div>
   <div style="text-align:center;margin-top:12px"><button class="btn bg" onclick="pqCfg('r')">&#x2699;&#xFE0F; Retos <span id="pq-cnt-r" class="pq-cnt"></span></button></div>
@@ -710,6 +716,12 @@ tbody tr:last-child td{border-bottom:none}tbody tr:hover td{background:var(--s2)
     <li>&#x1F393; <strong>Bono Aprobado General:</strong> exclusivo del nene Alex. Solo se activa al recibir el <strong>informe de notas trimestral</strong> con todo aprobado. Se le perdona el mes en que llega el informe (0 PP). Hay que enseñar el informe al grupo.</li>
     <li>Los bonos que restan punto no dejan el saldo del mes por debajo de 0.</li>
   </ul></div>
+  <div class="ra"><div class="ran">Art. 12 bis — Apuestas en la Arena de Piques</div><ul class="rl">
+    <li>Antes de un pique se puede <strong>apostar 1 punto de perra</strong>.</li>
+    <li>Al validar el resultado con el PIN, el ganador le pasa 1 PP suyo del mes al perdedor (−1 al ganador, +1 al perdedor).</li>
+    <li>Si el ganador no tiene PP ese mes, no se mueve nada. En empate, tampoco.</li>
+    <li>Todos los piques, con o sin apuesta, solo cuentan si se validan con el PIN.</li>
+  </ul></div>
   <div class="ra"><div class="ran">Art. 13 — Premios honoríficos extraordinarios</div><ul class="rl">
     <li>El Tribunal puede otorgar con la contraseña distinciones extraordinarias (Perra del PSOE, Perrita Chocolatera, Favorito del Abuelo Homosexual…).</li>
     <li>No computan PP. Quedan en el Hall de la Fama y pueden revocarse.</li>
@@ -751,7 +763,7 @@ tbody tr:last-child td{border-bottom:none}tbody tr:hover td{background:var(--s2)
 <div id="vs">
   <div class="vs-bg"></div>
   <div class="vs-row"><div class="vs-n vs-l" id="vs-1"></div><div class="vs-x">VS</div><div class="vs-n vs-r" id="vs-2"></div></div>
-  <div class="vs-ch" id="vs-ch"></div>
+  <div class="vs-ch" id="vs-ch"></div><div class="vs-bet" id="vs-bet"></div>
   <div class="vs-fight" id="vs-fight">FIGHT!</div>
   <div class="vs-btns" id="vs-btns">
     <button class="btn bp" id="vs-w1" onclick="pqWin(1)"></button>
@@ -888,9 +900,9 @@ const tod=()=>new Date().toISOString().split('T')[0];
 const curM=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');};
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const fmtM=ym=>{if(!ym)return'--';const[y,m]=ym.split('-');return MES[+m-1]+' '+y;};
-const TL={falta:'Falta',recuperacion:'Sabado Salvador',vagueo:'Vagueo en el gym',engano:'Engano al Jurado',corto:'Tiempo de entrenamiento insuficiente',tarde:'Llegada tarde (no entrenaba a las 21:30)',desierto:'Mes declarado desierto',reabierto:'Mes reabierto',honorifico:'Perra del PSOE (honorífico)',honorifico_choco:'Perrita Chocolatera (honorífico)',honorifico_abuelo:'Favorito del Abuelo Homosexual (honorífico)',revocado:'Premio revocado',bono_espana:'Bono Salvar España',bono_cita:'Bono Cita con Mujer',bono_aprobado:'Bono Aprobado General',descanso:'Día de descanso',futbol:'Lunes libre por fútbol',bono_enfermedad:'Bono Enfermedad'};
-const TC={falta:'cf',recuperacion:'cr',vagueo:'cv',engano:'ce',corto:'cy',tarde:'cc',desierto:'cy',reabierto:'cr',honorifico:'cf',honorifico_choco:'cv',honorifico_abuelo:'ce',revocado:'cr',bono_espana:'cr',bono_cita:'cr',bono_aprobado:'cr',descanso:'cc',futbol:'cr',bono_enfermedad:'cc'};
-const TE={falta:'&#x1F480;',recuperacion:'&#x1F4C5;',vagueo:'&#x1F6CB;',engano:'&#x1F925;',corto:'&#x23F1;',tarde:'&#x1F422;',desierto:'&#x1F3D6;',reabierto:'&#x1F513;',honorifico:'&#x1F339;',honorifico_choco:'&#x1F36B;',honorifico_abuelo:'&#x1F474;',revocado:'&#x274C;',bono_espana:'&#x1F1EA;&#x1F1F8;',bono_cita:'&#x1F498;',bono_aprobado:'&#x1F393;',descanso:'&#x1F634;',futbol:'&#x26BD;',bono_enfermedad:'&#x1F912;'};
+const TL={falta:'Falta',recuperacion:'Sabado Salvador',vagueo:'Vagueo en el gym',engano:'Engano al Jurado',corto:'Tiempo de entrenamiento insuficiente',tarde:'Llegada tarde (no entrenaba a las 21:30)',desierto:'Mes declarado desierto',reabierto:'Mes reabierto',honorifico:'Perra del PSOE (honorífico)',honorifico_choco:'Perrita Chocolatera (honorífico)',honorifico_abuelo:'Favorito del Abuelo Homosexual (honorífico)',apuesta_win:'Apuesta ganada',apuesta_lose:'Apuesta perdida',honorifico_aguacate:'Maestro Aguacatero (honorífico)',revocado:'Premio revocado',bono_espana:'Bono Salvar España',bono_cita:'Bono Cita con Mujer',bono_aprobado:'Bono Aprobado General',descanso:'Día de descanso',futbol:'Lunes libre por fútbol',bono_enfermedad:'Bono Enfermedad'};
+const TC={falta:'cf',recuperacion:'cr',vagueo:'cv',engano:'ce',corto:'cy',tarde:'cc',desierto:'cy',reabierto:'cr',honorifico:'cf',honorifico_choco:'cv',honorifico_abuelo:'ce',apuesta_win:'cr',apuesta_lose:'cf',honorifico_aguacate:'cr',revocado:'cr',bono_espana:'cr',bono_cita:'cr',bono_aprobado:'cr',descanso:'cc',futbol:'cr',bono_enfermedad:'cc'};
+const TE={falta:'&#x1F480;',recuperacion:'&#x1F4C5;',vagueo:'&#x1F6CB;',engano:'&#x1F925;',corto:'&#x23F1;',tarde:'&#x1F422;',desierto:'&#x1F3D6;',reabierto:'&#x1F513;',honorifico:'&#x1F339;',honorifico_choco:'&#x1F36B;',honorifico_abuelo:'&#x1F474;',apuesta_win:'&#x1F4B0;',apuesta_lose:'&#x1F4B8;',honorifico_aguacate:'&#x1F951;',revocado:'&#x274C;',bono_espana:'&#x1F1EA;&#x1F1F8;',bono_cita:'&#x1F498;',bono_aprobado:'&#x1F393;',descanso:'&#x1F634;',futbol:'&#x26BD;',bono_enfermedad:'&#x1F912;'};
 const getPP=(p,m)=>perd(p,m)?0:S.movs.filter(x=>x.persona===p&&x.mes===m).reduce((a,x)=>a+effPts(x),0);
 // Meses desiertos: sin Perra del Mes, nadie suma PP.
 // DESIERTOS son los de serie; desde el Hall se declaran/reabren con movimientos 'desierto'/'reabierto' (manda el último).
@@ -933,9 +945,9 @@ function effPts(x,noRest){if(!x.puntos||!x.fecha)return x.puntos||0;if(!noRest&&
 // Desglose del cálculo de PP de una persona en un mes: faltas, descansos, sábados y bonos
 function ppBreak(p,m){const mv=S.movs.filter(x=>x.persona===p&&x.mes===m&&!HIDDEN_T.has(x.tipo)),plus=mv.filter(x=>PLUS.has(x.tipo));
   const fal=plus.reduce((a,x)=>a+effPts(x,true),0),des=plus.filter(x=>restOn(p,x.fecha)).reduce((a,x)=>a+effPts(x,true),0),nDes=mv.filter(x=>x.tipo==='descanso').length,nEnf=mv.filter(x=>x.tipo==='bono_enfermedad').length,
-    sab=mv.filter(x=>x.tipo==='recuperacion').reduce((a,x)=>a+effPts(x),0),bon=mv.filter(x=>x.tipo.startsWith('bono_')).reduce((a,x)=>a+effPts(x),0);
-  return{fal,nFal:plus.length,des,nDes,nEnf,sab,nSab:mv.filter(x=>x.tipo==='recuperacion').length,bon,perd:perd(p,m)};}
-function ppBreakTxt(p,m,pp){const b=ppBreak(p,m),pt=[];if(b.nFal)pt.push('+'+b.fal+' faltas');const sg=v=>(v<0?'−':'+')+Math.abs(v);if(b.nDes||b.nEnf){const lb=[b.nDes?'😴 descanso'+(b.nDes>1?'s':''):'',b.nEnf?'🤒 baja'+(b.nEnf>1?'s':''):''].filter(Boolean).join(' y ');pt.push(b.des?'−'+b.des+' '+lb:lb+' (sin falta que anular)');}if(b.nSab)pt.push(sg(b.sab)+' 📅 sábado'+(b.nSab>1?'s':''));if(b.bon)pt.push(sg(b.bon)+' 🎟️ bonos');if(b.perd)pt.push('🎓 mes perdonado');
+    sab=mv.filter(x=>x.tipo==='recuperacion').reduce((a,x)=>a+effPts(x),0),bon=mv.filter(x=>x.tipo.startsWith('bono_')).reduce((a,x)=>a+effPts(x),0),apu=mv.filter(x=>x.tipo.startsWith('apuesta_')).reduce((a,x)=>a+effPts(x),0),nApu=mv.filter(x=>x.tipo.startsWith('apuesta_')).length;
+  return{apu,nApu,fal,nFal:plus.length,des,nDes,nEnf,sab,nSab:mv.filter(x=>x.tipo==='recuperacion').length,bon,perd:perd(p,m)};}
+function ppBreakTxt(p,m,pp){const b=ppBreak(p,m),pt=[];if(b.nFal)pt.push('+'+b.fal+' faltas');const sg=v=>(v<0?'−':'+')+Math.abs(v);if(b.nDes||b.nEnf){const lb=[b.nDes?'😴 descanso'+(b.nDes>1?'s':''):'',b.nEnf?'🤒 baja'+(b.nEnf>1?'s':''):''].filter(Boolean).join(' y ');pt.push(b.des?'−'+b.des+' '+lb:lb+' (sin falta que anular)');}if(b.nSab)pt.push(sg(b.sab)+' 📅 sábado'+(b.nSab>1?'s':''));if(b.bon)pt.push(sg(b.bon)+' 🎟️ bonos');if(b.nApu)pt.push(sg(b.apu)+' 💰 apuestas');if(b.perd)pt.push('🎓 mes perdonado');
   return pt.length?pt.join(' · ')+' = '+pp+' PP':'Sin movimientos';}
 const getRes=m=>{if(isDes(m))return S.members.map(p=>({persona:p,faltas:0,sabs:0,pp:0,desempate:false}));const dw=S.movs.find(x=>x.tipo==='desempate'&&x.mes===m)?.persona;return S.members.map(p=>{const xs=S.movs.filter(x=>x.persona===p&&x.mes===m&&x.tipo!=='desempate');return{persona:p,faltas:xs.filter(x=>x.tipo==='falta').length,sabs:xs.filter(x=>x.tipo==='recuperacion').length,pp:perd(p,m)?0:xs.reduce((a,x)=>a+effPts(x),0),perdonado:perd(p,m),desempate:p===dw};}).sort((a,b)=>{if(b.pp!==a.pp)return b.pp-a.pp;if(a.sabs!==b.sabs)return a.sabs-b.sabs;if(a.desempate&&!b.desempate)return -1;if(!a.desempate&&b.desempate)return 1;return 0;});};
 const lmsg=t=>{const e=document.getElementById('lmsg');if(e)e.textContent=t;};
@@ -1187,7 +1199,8 @@ function fxEnd(){clearTimeout(fxTm);document.getElementById('fx').classList.remo
 const RSHORT={'Colgado en la barra':'Colgado barra','Flexiones en 1 min':'Flexiones 1 min','Plancha más larga':'Plancha','Sentadillas en 1 min':'Sentadillas 1 min','Dominadas máximas':'Dominadas','Burpees en 1 min':'Burpees 1 min','Sentadilla en pared':'Silla en pared','Abdominales en 1 min':'Abdos 1 min','Piedra, papel o tijera (al 5)':'Piedra-papel','Sprint 50 m':'Sprint 50 m'};
 const RETOS=['Pulso','Colgado en la barra','Flexiones en 1 min','Plancha más larga','Sentadillas en 1 min','Dominadas máximas','Burpees en 1 min','Sentadilla en pared','Abdominales en 1 min','Comba 1 min','Piedra, papel o tijera (al 5)','Sprint 50 m'];
 const RCOL=['#ff2d78','#00b4ff','#ffd60a','#00e676','#cc44ff','#ff9100'];
-let pqP=['',''],pqRot=0,pqReto='',pqBusy=false;
+let pqP=['',''],pqRot=0,pqReto='',pqBusy=false,PQBET=false;
+function pqBetTog(){PQBET=!PQBET;document.getElementById('pq-bet').classList.toggle('on',PQBET);snd(PQBET?SND.good:[[330,.05]]);}
 // Configuración de la arena (por dispositivo): retos/participantes desmarcados, retos propios e invitados de fuera
 let PQC={offR:[],custR:[],offP:[],guests:[]};try{Object.assign(PQC,JSON.parse(localStorage.getItem('pq_cfg')||'{}'));}catch(e){}
 function pqSave(){try{localStorage.setItem('pq_cfg',JSON.stringify(PQC));}catch(e){}}
@@ -1232,7 +1245,7 @@ function pqSpin(){if(pqBusy)return;if(!pqP[0]||!pqP[1])return toast('Primero eli
   const w=document.getElementById('pq-wheel');w.style.transform='rotate('+pqRot+'deg)';document.getElementById('pq-spin').disabled=true;
   let tk=0;const ticker=setInterval(()=>{if(++tk<30)snd(SND.tick);},120);
   setTimeout(()=>{clearInterval(ticker);pqReto=L[i];document.getElementById('pq-spin').disabled=false;pqBusy=false;pqVS();},4700);}
-function pqVS(){const v=document.getElementById('vs');document.getElementById('vs-1').textContent=pqP[0];document.getElementById('vs-2').textContent=pqP[1];document.getElementById('vs-ch').textContent='RETO: '+pqReto.toUpperCase();
+function pqVS(){const v=document.getElementById('vs');document.getElementById('vs-1').textContent=pqP[0];document.getElementById('vs-2').textContent=pqP[1];document.getElementById('vs-bet').textContent=PQBET?'💰 SE APUESTA 1 PUNTO DE PERRA':'';document.getElementById('vs-ch').textContent='RETO: '+pqReto.toUpperCase();
   document.getElementById('vs-w1').textContent='🏆 Gana '+pqP[0];document.getElementById('vs-w2').textContent='🏆 Gana '+pqP[1];
   document.getElementById('vs-ko').classList.remove('on');v.classList.remove('on');void v.offsetWidth;v.classList.add('on');snd(SND.vs);}
 function pqClose(){pqRes=null;document.getElementById('vs').classList.remove('on');}
@@ -1240,12 +1253,18 @@ function pqWin(k){const ko=document.getElementById('vs-ko'),w=k?pqP[k-1]:'',l=k?
   ko.innerHTML=k?'<div class="k1">K.O.!</div><div class="k2">'+w+' gana</div><div style="font-size:10px">'+pqReto.toUpperCase()+'</div>':'<div class="k1">DRAW</div><div class="k2">Empate técnico</div>';
   ko.innerHTML+='<div class="ko-btns"><button class="btn bp" onclick="event.stopPropagation();pqValidar()">&#x1F510; Validar con PIN y guardar en perfiles</button><button class="btn bg" onclick="event.stopPropagation();pqClose()">Solo jugar (no se guarda)</button></div>';
   ko.classList.add('on');ko.onclick=null;snd(SND.ko);
-  pqRes={w:w||'Empate',notas:pqP[0]+' vs '+pqP[1]+' · '+pqReto+' · '+(k?'gana '+w:'empate')};}
+  const mes=tod().slice(0,7),can=k&&PQBET&&!isDes(mes)&&getPP(w,mes)>0;
+  if(k&&PQBET)ko.querySelector('.ko-btns').insertAdjacentHTML('beforebegin','<div style="font-size:10px;max-width:320px;line-height:1.6;color:'+(can?'#ffd60a':'#aaa')+'">'+(can?'💰 Al validar, '+esc(w)+' pasa 1 PP a '+esc(l)+'.':'💰 '+esc(w)+' no tiene PP este mes: la apuesta no mueve puntos.')+'</div>');
+  pqRes={w:w||'Empate',l,bet:PQBET&&!!k,notas:pqP[0]+' vs '+pqP[1]+' · '+pqReto+' · '+(k?'gana '+w:'empate')+(PQBET?' · apuesta 1 PP':'')};}
 // Los piques solo cuentan (perfil, salón, logros) si se validan con el PIN al acabar
 let pqRes=null;
 function pqValidar(){if(!pqRes)return;askPin(()=>{const r=pqRes;pqRes=null;
   const mov={id:uid(),fecha:tod(),persona:r.w,tipo:'pique',puntos:0,notas:r.notas,admin:'Validado',mes:tod().slice(0,7),creado_en:new Date().toISOString(),synced:false};
-  S.movs.push(mov);ls();sendMov(mov);pqClose();renderPq();toast('🥊 Pique validado y guardado');snd(SND.good);});}
+  S.movs.push(mov);ls();sendMov(mov);let msg='🥊 Pique validado y guardado';
+  if(r.bet){const mes=tod().slice(0,7);if(!isDes(mes)&&getPP(r.w,mes)>0){const base={fecha:tod(),mes,admin:'Arena',creado_en:new Date().toISOString(),synced:false};
+      const a={...base,id:uid(),persona:r.w,tipo:'apuesta_win',puntos:-1,notas:'Apuesta ganada a '+r.l+' · '+pqReto},b={...base,id:uid(),persona:r.l,tipo:'apuesta_lose',puntos:1,notas:'Apuesta perdida contra '+r.w+' · '+pqReto};
+      S.movs.push(a,b);ls();sendMov(a);sendMov(b);msg='💰 Apuesta cobrada: '+r.w+' −1 PP, '+r.l+' +1 PP';}else msg='🥊 Pique guardado · '+r.w+' no tenía PP: sin transferencia';}
+  pqClose();renderPq();toast(msg);snd(SND.good);});}
 function renderPq(){pqFill();if(!document.getElementById('pq-wheel').innerHTML)pqDrawWheel();document.getElementById('pq-cnt-r').textContent=pqRetos().length+'/'+pqAllR().length;document.getElementById('pq-cnt-p').textContent=pqPeople().length+'/'+pqAllP().length;
   const ps=S.movs.filter(isPq).sort((a,b)=>String(b.creado_en).localeCompare(String(a.creado_en)));
   const wins={};ps.forEach(x=>{if(x.persona!=='Empate')wins[x.persona]=(wins[x.persona]||0)+1;});
@@ -1381,7 +1400,7 @@ async function instApp(){if(instEvt){instEvt.prompt();await instEvt.userChoice.c
   document.getElementById('inst-modal').style.display='flex';}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 // ---- Auto-actualización: si hay versión nueva publicada, recarga saltándose la caché ----
-const APP_V='20261219225505';
+const APP_V='20261222133150';
 async function checkV(){if(location.protocol!=='https:')return;try{const r=await fetch('version.json?_='+Date.now(),{cache:'no-store'});const j=await r.json();
   if(j.v&&j.v!==APP_V){const k='th_upd_'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');toast('🔄 Nueva versión, actualizando…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v),800);}}catch(e){}}
 checkV();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkV();});
@@ -1488,9 +1507,21 @@ const KSTY_NEW=[
   fl:['Huevón certificado: si fuera más vago, no respiraría.','Ha activado el modo ahorro de energía permanente.','Más lento que el wifi del vestuario.','Su mayor esfuerzo del día: abrir la app para excusarse.']},
  {k:'chocorum',n:'Chocolatito Rumano',since:'2026-12-20',f:"'Cinzel',serif",ic:['&#x1F36B;','&#x1F1F7;&#x1F1F4;','&#x1F9DB;','&#x1F3F0;'],acc:['&#x1F36B;','&#x1F9DB;'],pal:[{fr:'linear-gradient(90deg,#002b7f 0 33%,#fcd116 33% 66%,#ce1126 66%)',bg:'#fbf3ea',art:'radial-gradient(circle,#c08a5a,#5a3416)',ink:'#2a160a',acc:'#6b3a17',acc2:'#ce1126',mut:'#8a6a50'}],
   fl:['Se fue a Transilvania a por chocolate y volvió sin abdominales.','Ni Drácula duerme tantas horas como él.','Chocolatito por fuera, cero hierro por dentro.','Cambió la sentadilla por una tableta. De chocolate.']}];
+KSTY_NEW.push({k:'carpatico',n:'Carpático Rumano',since:'2026-12-23',f:"'Cinzel',serif",ic:['&#x26F0;&#xFE0F;','&#x1F332;','&#x1F43A;','&#x1F3F0;'],acc:['&#x1F9E3;','&#x1F43A;'],pal:[{fr:'linear-gradient(135deg,#2d4a3a,#0f1f17)',bg:'#eef3ee',art:'linear-gradient(180deg,#9db8c9 0 35%,#4a6b55 35% 70%,#2d4a3a 70%)',ink:'#14241a',acc:'#2d5a3f',acc2:'#ce1126',mut:'#5a7a64'}],
+  fl:['Se perdió en los Cárpatos buscando el gimnasio. Lo encontró un lobo.','Entrena como un oso de los Cárpatos: hiberna seis meses.','En los Cárpatos hace frío. Excusa perfecta para no moverse.','Más leyendas que entrenos, como buen carpático.']});
 KSTY.push(...KSTY_NEW);
+// Estilos temáticos para cartas positivas (a partir del 23/12; antes, cada tipo tiene su estilo fijo)
+const KPOS_THEMED=[
+ {k:'pos_carpatico',n:'Carpático Rumano · Edición Gloriosa',since:'2026-12-23',ic:['&#x26F0;&#xFE0F;','&#x1F332;','&#x1F43A;','&#x2B50;'],fr:'linear-gradient(135deg,#3a6b4f,#c9a227)',art:'linear-gradient(180deg,#bfe0f5 0 35%,#6a9a72 35% 70%,#3a6b4f 70%)',acc:'#2d5a3f',
+  fl:['Fuerte como un roble de los Cárpatos. Hoy el Tribunal se inclina.','Subió los Cárpatos por la mañana y aún fue al gimnasio. Bestia.','El lobo de los Cárpatos le reconoce como uno de los suyos.']},
+ {k:'pos_chocorum',n:'Chocolatito Rumano · Edición Dulce',since:'2026-12-23',ic:['&#x1F36B;','&#x1F1F7;&#x1F1F4;','&#x2728;','&#x1F3C6;'],fr:'linear-gradient(90deg,#002b7f 0 33%,#fcd116 33% 66%,#ce1126 66%)',art:'radial-gradient(circle,#e0b07a,#7a4a1f)',acc:'#6b3a17',
+  fl:['Dulce por fuera, de hierro por dentro.','Hoy el chocolatito se ha ganado su onza.','Transilvania celebra: el chocolatito ha cumplido.']},
+ {k:'pos_lince',n:'Lince Blanco Ibérico · Buena Suerte',since:'2026-12-23',ic:['&#x1F408;','&#x1F340;','&#x2728;','&#x1F31F;'],fr:'linear-gradient(135deg,#ffffff,#cfd8dc 50%,#ffd700)',art:'radial-gradient(circle,#ffffff,#e3ecef 60%,#c8d6db)',acc:'#607d8b',
+  fl:['Ha aparecido el lince blanco: la suerte está de su lado.','Ver un lince blanco trae buena suerte. Entrenar, también.','El lince blanco le acompaña: mes de buena racha.']}];
+
 // ---- Cartas de gloria: sábados, bonos, descansos, fútbol y enfermedad generan una carta positiva
-const isPosT=t=>t==='recuperacion'||String(t).startsWith('bono_')||t==='descanso'||t==='futbol';
+const isPosT=t=>t==='recuperacion'||String(t).startsWith('bono_')||t==='descanso'||t==='futbol'||t==='apuesta_win';
+const isHonCard=m=>isHon(m)&&!revIds().has(m.id);
 const KPOS={recuperacion:{n:'Héroe del Sábado',ic:['&#x1F4C5;','&#x1F4AA;','&#x2B50;','&#x1F3C6;'],fr:'linear-gradient(135deg,#ffd700,#b8860b)',art:'radial-gradient(circle,#fff6c2,#ffd24a)',acc:'#b8860b',
    fl:['Fue en sábado mientras los demás dormían. Leyenda.','El sábado salvador tiene nuevo santo patrón.','Ha limpiado su expediente a base de sudor.']},
  bono_espana:{n:'Salvador de España',ic:['&#x1F1EA;&#x1F1F8;','&#x1F4E3;','&#x1F3DB;&#xFE0F;','&#x2B50;'],fr:'linear-gradient(180deg,#aa151b 0 25%,#f1bf00 25% 75%,#aa151b 75%)',art:'radial-gradient(circle,#fff3b0,#f1bf00)',acc:'#aa151b',
@@ -1503,6 +1534,8 @@ const KPOS={recuperacion:{n:'Héroe del Sábado',ic:['&#x1F4C5;','&#x1F4AA;','&#
    fl:['El Tribunal le desea una pronta recuperación. Y luego, al gimnasio.','Baja justificada: hoy toca caldito y manta.','Ni el hierro puede con un virus. Que se mejore.']},
  descanso:{n:'Descanso del Guerrero',ic:['&#x1F634;','&#x1F319;','&#x1F4A4;','&#x2B50;'],fr:'linear-gradient(135deg,#6a5acd,#1e1a4a)',art:'radial-gradient(circle at 70% 30%,#fff7c2 0 8%,transparent 9%),radial-gradient(circle,#3b3480,#141034)',acc:'#6a5acd',
    fl:['Dos días de hierro le dan derecho a soñar. Merecido.','El descanso también es entrenamiento (cuando te lo ganas).','Las agujetas firman este descanso.']},
+ apuesta_win:{n:'Ganador de la Apuesta',ic:['&#x1F4B0;','&#x1F94A;','&#x1F3C6;','&#x2B50;'],fr:'linear-gradient(135deg,#ffd60a,#ff6d00)',art:'radial-gradient(circle,#fff3b0,#ffb347)',acc:'#c25e00',
+   fl:['Se jugó un punto en la arena y lo ganó. Así se hace.','Apostó, peleó y cobró. El Tribunal aplaude.','Ha traspasado su vergüenza al rival. Jugada maestra.']},
  futbol:{n:'Lunes Futbolero',ic:['&#x26BD;','&#x1F945;','&#x1F3DF;&#xFE0F;','&#x1F45F;'],fr:'linear-gradient(135deg,#2ecc71,#145a32)',art:'repeating-linear-gradient(90deg,#3fae5a 0 40px,#38a052 40px 80px)',acc:'#1e8449',
    fl:['El domingo se dejó las piernas en el campo. El lunes es suyo.','Golazo el domingo, descanso el lunes. Justicia poética.','El fútbol del domingo cuenta. El Tribunal es justo.']}};
 const KQ_POS=['Orgullo del Tribunal','Hoy no eres perra','Perro bueno, perro bonito','Redención conseguida','El hierro te sonríe','Sudor de campeón','Leyenda del sábado','El sofá llora tu ausencia','Disciplina de acero','Ejemplo a seguir (por una vez)','Bestia en modo ON','Hoy brillas. Mañana ya veremos'];
@@ -1511,12 +1544,13 @@ const KDOGS=['&#x1F415;','&#x1F436;','&#x1F429;','&#x1F9AE;','&#x1F415;&#x200D;&
 const KPETS=['Toby','Lola','Rocky','Coco','Bimba','Thor','Kira','Chispa','Simba','Luna','Boby','Nala','Pancho','Trufa','Rufo','Canela','Duque','Perla','Tango','Churro','Kiko','Moka','Brutus','Pelusa','Zeus','Tobías','Peseta','Manolo','Fito','Chusky'];
 const KRAR=[[60,'COMÚN','#6b6b6b'],[85,'RARA','#1e6fd9'],[97,'ÉPICA','#8a2be2'],[100,'LEGENDARIA','linear-gradient(90deg,#b8860b,#ffd700,#b8860b)']];
 function cardData(m){const H=k=>hstr('card|'+k+'|'+m.id);
-  if(isPosT(m.tipo)){const P=KPOS[m.tipo]||KPOS.recuperacion,rv=H('rar')%100,rar=KRAR.find(x=>rv<x[0]);const pal={fr:P.fr,bg:'#fffdf5',art:P.art,ink:'#1a1a10',acc:P.acc,acc2:'#2e7d32',mut:'#7a7a60'};
-    return{m,pos:true,sty:{k:'pos_'+m.tipo,n:P.n,f:"'Righteous',sans-serif",ic:P.ic,acc:['&#x1F451;','&#x1F3C5;','&#x2728;']},pal,rar,leg:rar[1]==='LEGENDARIA',dog:KDOGS[H('dog')%KDOGS.length],acc:['&#x1F451;','&#x1F3C5;','&#x2728;','&#x1F947;'][H('acc')%4],pet:KPETS[H('pet')%KPETS.length],q:KQ_POS[H('q')%KQ_POS.length],fl:P.fl[H('fl')%P.fl.length],st:['Disciplina','Sudor','Voluntad','Hierro'].map((n,i)=>[n,55+H('s'+i)%45]),serial:'TG-'+H('ser').toString(16).toUpperCase().padStart(8,'0').slice(0,6),acx:20+H('ax')%50,acy:10+H('ay')%30};}const el=KSTY.filter(x=>x.since<=(m.fecha||'9999'));const pool=el.length?el:KSTY;
+  if(isHon(m)){const h=HON[honKey(m)],rv=H('rar')%100,rar=rv<70?KRAR[2]:KRAR[3];return{m,pos:true,hon:true,sty:{k:'hon_'+honKey(m),n:'Premio Honorífico · '+h.n,f:h.f,ic:[h.e,'&#x1F3C5;',h.e,'&#x2728;'],acc:[h.e]},pal:{fr:'linear-gradient(135deg,'+h.acc+',#d4af37)',bg:h.bg,art:'radial-gradient(circle,#ffffff,'+h.bg+' 60%,'+h.line+')',ink:h.ink,acc:h.acc,acc2:h.acc2,mut:h.mut},rar,leg:rar[1]==='LEGENDARIA',dog:KDOGS[H('dog')%KDOGS.length],acc:h.e,pet:KPETS[H('pet')%KPETS.length],q:h.n,fl:m.notas||h.t[0],st:['Honor','Prestigio','Carisma','Leyenda'].map((n,i)=>[n,70+H('s'+i)%30]),serial:'TP-'+H('ser').toString(16).toUpperCase().padStart(8,'0').slice(0,6),acx:20+H('ax')%50,acy:10+H('ay')%30};}
+  if(isPosT(m.tipo)){const th=KPOS_THEMED.filter(x=>x.since<=(m.fecha||'')),useTh=th.length&&H('th')%100<45,P=useTh?th[H('thk')%th.length]:(KPOS[m.tipo]||KPOS.recuperacion),rv=H('rar')%100,rar=KRAR.find(x=>rv<x[0]);const pal={fr:P.fr,bg:'#fffdf5',art:P.art,ink:'#1a1a10',acc:P.acc,acc2:'#2e7d32',mut:'#7a7a60'};
+    return{m,pos:true,sty:{k:useTh?P.k:'pos_'+m.tipo,n:P.n,f:"'Righteous',sans-serif",ic:P.ic,acc:['&#x1F451;','&#x1F3C5;','&#x2728;']},pal,rar,leg:rar[1]==='LEGENDARIA',dog:KDOGS[H('dog')%KDOGS.length],acc:['&#x1F451;','&#x1F3C5;','&#x2728;','&#x1F947;'][H('acc')%4],pet:KPETS[H('pet')%KPETS.length],q:KQ_POS[H('q')%KQ_POS.length],fl:P.fl[H('fl')%P.fl.length],st:['Disciplina','Sudor','Voluntad','Hierro'].map((n,i)=>[n,55+H('s'+i)%45]),serial:'TG-'+H('ser').toString(16).toUpperCase().padStart(8,'0').slice(0,6),acx:20+H('ax')%50,acy:10+H('ay')%30};}const el=KSTY.filter(x=>x.since<=(m.fecha||'9999'));const pool=el.length?el:KSTY;
   const sty=pool[H('sty')%pool.length],pal=sty.pal[H('pal')%sty.pal.length],rv=H('rar')%100,rar=KRAR.find(x=>rv<x[0]);
   const st=['Pereza','Excusas','Sofá','Anti-hierro'].map((n,i)=>[n,40+H('s'+i)%60]);
   return{m,sty,pal,rar,leg:rar[1]==='LEGENDARIA',dog:KDOGS[H('dog')%KDOGS.length],acc:sty.acc[H('acc')%sty.acc.length],pet:KPETS[H('pet')%KPETS.length],q:KQ[H('q')%KQ.length],fl:sty.fl[H('fl')%sty.fl.length],st,serial:'TH-'+H('ser').toString(16).toUpperCase().padStart(8,'0').slice(0,6),acx:20+H('ax')%50,acy:10+H('ay')%30};}
-function ppBadge(m){const v=effPts(m);if(m.tipo==='bono_aprobado')return'MES PERDONADO';if(m.tipo==='descanso'||m.tipo==='bono_enfermedad'||m.tipo==='futbol')return v===0&&m.tipo!=='futbol'?'FALTA FUERA':'LIBRE';return(v>0?'+':v<0?'−':'')+Math.abs(v)+' PP';}
+function ppBadge(m){if(isHon(m))return'🏅 HONOR';const v=effPts(m);if(m.tipo==='bono_aprobado')return'MES PERDONADO';if(m.tipo==='descanso'||m.tipo==='bono_enfermedad'||m.tipo==='futbol')return v===0&&m.tipo!=='futbol'?'FALTA FUERA':'LIBRE';return(v>0?'+':v<0?'−':'')+Math.abs(v)+' PP';}
 function cardHTML(m){const d=cardData(m),p=d.pal,v='--kfr:'+p.fr+';--kbg:'+p.bg+';--kart:'+p.art+';--kink:'+p.ink+';--kacc:'+p.acc+';--kacc2:'+p.acc2+';--kmut:'+p.mut+';--kf:'+d.sty.f+';--kpat:none';
   const dec=d.sty.ic.map((e,i)=>'<span class="kc-dec" style="'+['top:18px;left:18px','top:18px;right:150px','bottom:16px;right:18px','top:150px;left:24px'][i]+'">'+e+'</span>').join('');
   return'<div class="kc'+(d.leg?' leg':'')+'" style="'+v+'"><div class="kc-in">'
@@ -1525,10 +1559,10 @@ function cardHTML(m){const d=cardData(m),p=d.pal,v='--kfr:'+p.fr+';--kbg:'+p.bg+
     +'<div class="kc-nm">'+esc(m.persona)+'</div><div class="kc-q">«'+d.q+'»</div>'
     +'<div class="kc-mt">'+(TE[m.tipo]||'')+' '+(TL[m.tipo]||m.tipo).replace(/\s*\(.*\)/,'').toUpperCase()+' · '+fDay(m.fecha).toUpperCase()+'</div>'
     +'<div class="kc-sts">'+d.st.map(([n,x])=>'<div class="kc-s">'+n+'<b>'+x+'</b><i><u style="width:'+x+'%"></u></i></div>').join('')+'</div>'
-    +'<div class="kc-fl">'+d.fl+(m.notas?'<br><span style="font-style:normal;font-size:17px;opacity:.75">Excusa registrada: «'+esc(m.notas.slice(0,90))+'»</span>':'')+'</div>'
-    +'<div class="kc-cert"><div>'+'★'.repeat(KRAR.indexOf(d.rar)+1)+'<span style="opacity:.25;border:none;padding:0;font-size:30px;letter-spacing:6px;color:inherit">'+'★'.repeat(3-KRAR.indexOf(d.rar))+'</span></div><span>'+(d.pos?'CERTIFICADO OFICIAL DE REDENCIÓN':'CERTIFICADO OFICIAL DE PUNTO DE PERRA')+'</span></div>'
+    +'<div class="kc-fl">'+d.fl+(m.notas&&!d.hon?'<br><span style="font-style:normal;font-size:17px;opacity:.75">Excusa registrada: «'+esc(m.notas.slice(0,90))+'»</span>':'')+'</div>'
+    +'<div class="kc-cert"><div>'+'★'.repeat(KRAR.indexOf(d.rar)+1)+'<span style="opacity:.25;border:none;padding:0;font-size:30px;letter-spacing:6px;color:inherit">'+'★'.repeat(3-KRAR.indexOf(d.rar))+'</span></div><span>'+(d.hon?'CERTIFICADO DE PREMIO HONORÍFICO':d.pos?'CERTIFICADO OFICIAL DE REDENCIÓN':'CERTIFICADO OFICIAL DE PUNTO DE PERRA')+'</span></div>'
     +'<div class="kc-ft"><span>'+d.serial+'</span><span>🐕 TRIBUNAL DEL HIERRO</span></div></div></div>';}
-const cardsOf=p=>S.movs.filter(x=>(effPts(x)>0||isPosT(x.tipo))&&(!p||x.persona===p)).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))||String(b.creado_en).localeCompare(String(a.creado_en)));
+const cardsOf=p=>S.movs.filter(x=>(effPts(x)>0||isPosT(x.tipo)||isHonCard(x))&&(!p||x.persona===p)).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))||String(b.creado_en).localeCompare(String(a.creado_en)));
 let CV={list:[],i:0};
 function openCard(id,p){const m=S.movs.find(x=>x.id===id);if(!m)return;CV.list=cardsOf(p||null);if(!p)CV.list=cardsOf(m.persona);CV.i=Math.max(0,CV.list.findIndex(x=>x.id===id));
   document.getElementById('cardv').classList.add('on');cardDraw();snd([[784,.05],[1047,.12]]);}
@@ -1545,11 +1579,11 @@ window.addEventListener('resize',()=>{if(document.getElementById('cardv')?.class
   document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)cardStep(dx<0?1:-1);},{passive:true});})();
 async function cardCanvas(){const m=CV.list[CV.i],box=document.getElementById('kshot');box.innerHTML=cardHTML(m);const el=box.querySelector('.kc');el.classList.remove('leg');el.style.boxShadow='none';
   try{return await html2canvas(el,{scale:1.5,width:720,height:1008,backgroundColor:null,useCORS:true,onclone:doc=>{doc.getElementById('kshot').style.left='0';}});}finally{box.innerHTML='';}}
-async function shareCard(){const m=CV.list[CV.i];if(!m)return;toast('Generando carta...');try{const c=await cardCanvas(),d=cardData(m);await shareCanvas(c,'carta-'+d.serial+'.png',(d.pos?'🌟 Carta de Gloria ':'🃏 Carta de Perra ')+d.serial+' · '+m.persona+' · «'+d.q+'»');}catch(e){console.error(e);toast('Error al generar',false);}}
+async function shareCard(){const m=CV.list[CV.i];if(!m)return;toast('Generando carta...');try{const c=await cardCanvas(),d=cardData(m);await shareCanvas(c,'carta-'+d.serial+'.png',(d.hon?'🏅 Carta Honorífica ':d.pos?'🌟 Carta de Gloria ':'🃏 Carta de Perra ')+d.serial+' · '+m.persona+' · «'+d.q+'»');}catch(e){console.error(e);toast('Error al generar',false);}}
 async function dlCard(){const m=CV.list[CV.i];if(!m)return;try{const c=await cardCanvas(),a=document.createElement('a');a.download='carta-'+cardData(m).serial+'.png';a.href=c.toDataURL('image/png');a.click();toast('Descargada');}catch(e){toast('Error',false);}}
 // Carrusel de las últimas cartas (de todos) en Movimientos
 const LC_N=24;let LC_IDS=[];
-function renderLC(){const el=document.getElementById('lcards');if(!el)return;const L=S.movs.filter(x=>effPts(x)>0||isPosT(x.tipo)).sort((a,b)=>String(b.creado_en).localeCompare(String(a.creado_en))||String(b.fecha).localeCompare(String(a.fecha))).slice(0,LC_N);LC_IDS=L.map(x=>x.id);
+function renderLC(){const el=document.getElementById('lcards');if(!el)return;const L=S.movs.filter(x=>effPts(x)>0||isPosT(x.tipo)||isHonCard(x)).sort((a,b)=>String(b.creado_en).localeCompare(String(a.creado_en))||String(b.fecha).localeCompare(String(a.fecha))).slice(0,LC_N);LC_IDS=L.map(x=>x.id);
   document.getElementById('lc-n').textContent=L.length?'desliza · toca para verla':'';
   el.innerHTML=L.length?L.map((m,i)=>'<div class="cmini" data-n="'+esc(m.persona.split(' ')[0])+' · '+fdm(m.fecha)+'" onclick="openCardList('+i+')">'+cardHTML(m)+'</div>').join(''):'<div class="pf-xpt">Aún no hay cartas.</div>';}
 function openCardList(i){CV.list=LC_IDS.map(id=>S.movs.find(x=>x.id===id)).filter(Boolean);CV.i=i;document.getElementById('cardv').classList.add('on');cardDraw();snd([[784,.05],[1047,.12]]);}
@@ -1779,6 +1813,9 @@ const HON={
   t:['Por compensar cada sentadilla no hecha con una onza de chocolate, con una disciplina envidiable.','Por defender con argumentos científicos que el cacao puro cuenta como suplemento deportivo.','Por quemar 200 calorías en el gimnasio y recuperar 900 en la merienda de después.','Por llevar siempre una tableta de emergencia "por si me da un bajón".','Por su papel clave en el récord de ventas de napolitanas de la panadería de abajo.','Por confundir la proteína de chocolate con un batido de postre. Varias veces al día.','Por considerar el Nutella un macronutriente esencial.','Por su lema: "hoy entreno poco, pero me lo como todo".','Por su capacidad de encontrar chocolate en cualquier casa, oficina o mochila.','Por hacer del "me lo he ganado" una excusa válida antes incluso de entrenar.']},
  abuelo:{n:'Favorito del Abuelo Homosexual',e:'&#x1F474;',wm:'FAVORITO',br:'&#x1F308; Premio Honorífico Extraordinario &#x1F308;',hy:'Por designación personal e irrevocable del abuelo, el Tribunal distingue a',tit:'&#x1F474; FAVORITO DEL ABUELO HOMOSEXUAL &#x1F308;',bg:'#fffdf8',ink:'#2a1a3a',acc:'#8a3ffc',acc2:'#e0287a',mut:'#7a6a8a',line:'#e4d4f4',f:"'Playfair Display',serif",pat:'linear-gradient(90deg,rgba(228,3,3,.07),rgba(255,140,0,.07),rgba(255,237,0,.07),rgba(0,128,38,.07),rgba(36,64,142,.07),rgba(115,41,130,.07))',ns:.9,ui:'#c07cff',uib:'#140a1c',uibd:'#4a2a6a',
   t:['Por ser, sin discusión posible, el ojito derecho del abuelo. El resto del grupo lo sabe y lo acepta.','Por recibir siempre la mejor porción, el mejor consejo y la mejor anécdota del abuelo.','Por esa complicidad con el abuelo que el resto del grupo mira con sana (y no tan sana) envidia.','Por haber sido elegido en una votación donde el único voto era el del abuelo. Y bastó.','Por ganarse al abuelo con encanto, buenos modales y algún que otro halago estratégico.','Por ser el único al que el abuelo perdona las faltas sin pedir justificante.','Por tener línea directa con el abuelo y mensajes de buenos días garantizados.','Por su gran mérito: que el abuelo diga "este sí que vale" cada vez que pasa.','Por figurar en el testamento sentimental del abuelo en primer lugar.','Por ser el nieto adoptivo oficial del grupo, con todos los privilegios que conlleva.']}
+,
+ aguacate:{n:'Maestro Aguacatero',e:'&#x1F951;',wm:'AGUACATE',br:'&#x1F951; Premio Honorífico Extraordinario &#x1F951;',hy:'Por ser el mayor proveedor de aguacates de la historia del Tribunal, se distingue a',tit:'&#x1F951; MAESTRO AGUACATERO &#x1F951;',bg:'#f6fbe9',ink:'#1f2e00',acc:'#4b7a00',acc2:'#7a4a12',mut:'#6f8a4a',line:'#cfe3a8',f:"'Righteous',sans-serif",pat:'radial-gradient(circle at 12% 18%,rgba(75,122,0,.12),transparent 30%),radial-gradient(circle at 88% 82%,rgba(122,74,18,.1),transparent 30%)',ns:.9,ui:'#9acd32',uib:'#0f1a00',uibd:'#3a5a10',
+  t:['Por abastecer al grupo de aguacates como si no hubiera un mañana.','Por convertir cada visita en un reparto de guacamole gratuito.','Porque nadie en la historia del Tribunal ha repartido tantos aguacates.','Por su generosidad aguacatera, solo comparable a su árbol.','Por demostrar que la amistad se mide en kilos de aguacate.']}
 };
 // Diplomas de evento (se generan solos al terminar cada evento; no se guardan)
 Object.assign(HON,{
@@ -1835,7 +1872,7 @@ function revHon(id){const m=S.movs.find(x=>x.id===id);if(!m)return;const pi=docu
   S.movs.push(mov);ls();sendMov(mov);
   toast('Premio revocado: '+HON[honKey(m)].n+' de '+m.persona);renderH();}
 function renderHonH(mes){const el=document.getElementById('hall-hon');if(!el)return;const rv=revIds();const hs=S.movs.filter(x=>isHon(x)&&x.mes===mes&&!rv.has(x.id)).sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha)));
-  el.innerHTML=hs.length?'<div class="st"><span>&#x1F3C5;</span> Premios honoríficos</div><div class="hon-list">'+hs.map(x=>{const h=HON[honKey(x)];return'<div class="hon-it" style="background:'+h.uib+';border-color:'+h.uibd+'"><div style="flex:1;min-width:160px"><div class="hn" style="color:'+h.ui+'">'+h.e+' '+x.persona+'</div><div class="hi">'+h.n.toUpperCase()+' · '+new Date(x.fecha).toLocaleDateString('es-ES',{day:'numeric',month:'short'})+' · NO COMPUTA PP</div></div><button class="btn bg bs" onclick="viewHon(\''+x.id+'\')">Ver diploma</button><details class="hon-rv"><summary>Revocar</summary><input type="password" id="rv-'+x.id+'" class="pin" readonly placeholder="PIN" maxlength="4" autocomplete="off" data-go="revHon(\''+x.id+'\')"><button class="btn bp bs" onclick="revHon(\''+x.id+'\')">Revocar</button></details></div>';}).join('')+'</div>':'';}
+  el.innerHTML=hs.length?'<div class="st"><span>&#x1F3C5;</span> Premios honoríficos</div><div class="hon-list">'+hs.map(x=>{const h=HON[honKey(x)];return'<div class="hon-it" style="background:'+h.uib+';border-color:'+h.uibd+'"><div style="flex:1;min-width:160px"><div class="hn" style="color:'+h.ui+'">'+h.e+' '+x.persona+'</div><div class="hi">'+h.n.toUpperCase()+' · '+new Date(x.fecha).toLocaleDateString('es-ES',{day:'numeric',month:'short'})+' · NO COMPUTA PP</div></div><button class="btn bg bs" onclick="viewHon(\''+x.id+'\')">Ver diploma</button><button class="btn bg bs" onclick="openCard(\''+x.id+'\')">&#x1F0CF; Carta</button><details class="hon-rv"><summary>Revocar</summary><input type="password" id="rv-'+x.id+'" class="pin" readonly placeholder="PIN" maxlength="4" autocomplete="off" data-go="revHon(\''+x.id+'\')"><button class="btn bp bs" onclick="revHon(\''+x.id+'\')">Revocar</button></details></div>';}).join('')+'</div>':'';}
 function hallPrev(){const[y,m]=hallMes.split('-').map(Number);const d=new Date(y,m-2);hallMes=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');renderH();}
 function hallNext(){const[y,m]=hallMes.split('-').map(Number);const d=new Date(y,m);hallMes=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');renderH();}
 function renderH(){
